@@ -910,12 +910,16 @@
   }
 
   .reveal {
-    opacity: 0;
-    transform: translateY(24px);
+    opacity: 1;
+    transform: none;
     transition: opacity 0.7s cubic-bezier(0.16,1,0.3,1), transform 0.7s cubic-bezier(0.16,1,0.3,1);
   }
-
-  .reveal.visible {
+  /* Only hide for the scroll animation when JS has marked the document ready */
+  html.js-reveal .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+  html.js-reveal .reveal.visible {
     opacity: 1;
     transform: translateY(0);
   }
@@ -1003,6 +1007,94 @@
     padding: 32px 48px 0;
     font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
     text-transform: uppercase; color: var(--blue-bright);
+  }
+  .courses-hint {
+    font-weight: 400; letter-spacing: 0.5px; text-transform: none;
+    color: var(--text-muted); font-size: 12px;
+  }
+  .start-here-badge {
+    display: inline-block; margin-left: 8px; padding: 2px 8px;
+    font-size: 9px; font-weight: 700; letter-spacing: 1px; text-transform: uppercase;
+    background: var(--cyan); color: var(--blue-deep); border-radius: 2px;
+    vertical-align: middle;
+  }
+  .course-card.active .start-here-badge { background: var(--cyan); color: var(--blue-deep) !important; }
+  .slide-helper-hint {
+    padding: 14px 48px 0;
+    font-size: 12px; font-weight: 300; color: var(--text-muted);
+    text-align: center;
+  }
+  .slide-helper-hint a { color: var(--blue-bright); text-decoration: none; border-bottom: 1px solid var(--blue-bright); }
+  @media (max-width: 720px) {
+    .slide-helper-hint { padding: 12px 24px 0; }
+  }
+
+  /* Glossary jump button (top of training) */
+  .glossary-jump {
+    display: inline-flex; align-items: center; gap: 8px;
+    margin-top: 24px;
+    padding: 11px 22px;
+    border: 1px solid var(--blue-bright);
+    color: var(--blue-bright);
+    background: var(--white);
+    font-size: 12px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    cursor: pointer; transition: all 0.25s ease;
+    text-decoration: none;
+  }
+  .glossary-jump:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: var(--white); }
+  .glossary-jump .arrow { font-size: 14px; }
+
+  /* Glossary section */
+  .glossary-section {
+    border-top: 1px solid var(--rule);
+    padding: 64px 48px 80px;
+    scroll-margin-top: 80px;
+  }
+  .glossary-eyebrow {
+    font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--blue-bright); margin-bottom: 14px;
+  }
+  .glossary-title {
+    font-family: 'DM Serif Display', serif;
+    font-size: clamp(26px, 4vw, 42px); letter-spacing: -1px; line-height: 1.1;
+    color: var(--text-primary); margin-bottom: 16px;
+  }
+  .glossary-title .g {
+    background: var(--gradient);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+  }
+  .glossary-desc {
+    font-size: 15px; font-weight: 300; color: var(--text-secondary);
+    max-width: 600px; line-height: 1.7; margin-bottom: 40px;
+  }
+  .glossary-group { margin-bottom: 44px; }
+  .glossary-group-label {
+    font-size: 11px; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--blue-bright);
+    padding-bottom: 12px; margin-bottom: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .glossary-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    gap: 0;
+  }
+  .glossary-term {
+    padding: 20px 28px 20px 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .glossary-term:nth-child(odd) { padding-right: 40px; border-right: 1px solid var(--rule); padding-left: 0; }
+  .glossary-term:nth-child(even) { padding-left: 28px; }
+  .glossary-term-name {
+    font-size: 15px; font-weight: 600; color: var(--text-primary); margin-bottom: 6px;
+  }
+  .glossary-term-def {
+    font-size: 13px; font-weight: 300; color: var(--text-secondary); line-height: 1.6;
+  }
+  @media (max-width: 720px) {
+    .glossary-section { padding: 48px 24px 64px; }
+    .glossary-grid { grid-template-columns: 1fr; }
+    .glossary-term:nth-child(odd) { padding-right: 0; border-right: none; }
+    .glossary-term:nth-child(even) { padding-left: 0; }
   }
 
   /* Course selector cards */
@@ -1276,6 +1368,14 @@
   }
   .obs-ccy-toggle button:last-child { border-right: none; }
   .obs-ccy-toggle button.active { background: var(--blue-deep); color: #fff; }
+
+  .obs-csv-btn {
+    padding: 7px 16px; font-family: 'DM Sans', sans-serif;
+    font-size: 11px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    background: var(--white); color: var(--blue-bright); border: 1px solid var(--blue-bright);
+    cursor: pointer; transition: all .2s;
+  }
+  .obs-csv-btn:hover { background: var(--blue-deep); border-color: var(--blue-deep); color: #fff; }
 
   .obs-compare2 {
     margin: 0 48px;
@@ -1566,7 +1666,32 @@
     text-transform: uppercase;
     color: var(--blue-bright);
     border-bottom: 1px solid var(--rule);
+    display: flex;
+    align-items: center;
+    gap: 10px;
   }
+
+  /* Country flag chip in jurisdiction headers */
+  .ref-flag {
+    width: 22px; height: 15px; flex-shrink: 0;
+    border: 1px solid var(--rule);
+    border-radius: 2px; overflow: hidden;
+    display: inline-block; vertical-align: middle;
+  }
+  .ref-flag svg { display: block; width: 100%; height: 100%; }
+
+  /* Logo badge for education programmes / Basel */
+  .ref-logo {
+    width: 38px; height: 38px; flex-shrink: 0;
+    border: 1px solid var(--rule);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    background: var(--white);
+    margin-right: 14px;
+    font-family: 'DM Serif Display', serif;
+  }
+  .ref-item-logo-row { display: flex; align-items: center; }
+  .ref-item-logo-row .ref-item-name { display: flex; flex-direction: column; justify-content: center; }
 
   .ref-item {
     display: flex;
@@ -1741,6 +1866,7 @@
     .framework-card:nth-child(3n) { border-right: none; }
   }
 </style>
+<link rel="stylesheet" href="refresh.css">
 </head>
 <body>
 
@@ -1782,25 +1908,26 @@
     <li><a href="#" onclick="showPage('home');return false;" class="nav-link-btn" id="nav-home-desktop">Home</a></li>
     <li><a href="#" onclick="showPage('training');return false;" class="nav-link-btn" id="nav-training-desktop">Training</a></li>
     <li><a href="#" onclick="showPage('observatory');return false;" class="nav-link-btn" id="nav-observatory-desktop">Observatory</a></li>
-    <li><a href="#" onclick="goToResearch();return false;" class="nav-link-btn">Research</a></li>
+    <li><a href="#" onclick="showPage('research');return false;" class="nav-link-btn" id="nav-research-desktop">Research</a></li>
+    <li><a href="#resources" class="nav-link-btn" id="nav-resources-desktop">Resources</a></li>
     <li><a href="#" onclick="showPage('references');return false;" class="nav-link-btn" id="nav-ref-desktop">References</a></li>
     <li><a href="#" onclick="showPage('about');return false;" class="nav-link-btn" id="nav-about-desktop">About</a></li>
     <li><a href="#" class="nav-cta" onclick="openSubModal();return false;">Subscribe</a></li>
   </ul>
-  <div class="nav-hamburger" id="hamburger" onclick="toggleMenu()">
+  <button class="nav-hamburger" id="hamburger" onclick="toggleMenu()" aria-label="Toggle navigation" aria-controls="mobileMenu" aria-expanded="false">
     <span></span><span></span><span></span>
-  </div>
+  </button>
 </nav>
 
 <!-- MOBILE MENU -->
 <div class="mobile-menu" id="mobileMenu">
-  <a href="#" onclick="showPage('home');toggleMenu();return false;">Home</a>
-  <a href="#" onclick="showPage('training');toggleMenu();return false;">Training</a>
-  <a href="#" onclick="showPage('observatory');toggleMenu();return false;">Observatory</a>
-  <a href="#" onclick="goToResearch();toggleMenu();return false;">Research</a>
-  <a href="#" onclick="showPage('references');toggleMenu();return false;">References</a>
-  <a href="#" onclick="showPage('about');toggleMenu();return false;">About</a>
-  <a href="#" class="mobile-cta" onclick="openSubModal();toggleMenu();return false;">Subscribe Free</a>
+  <a href="#" onclick="showPage('home');return false;">Home</a>
+  <a href="#" onclick="showPage('training');return false;">Training</a>
+  <a href="#" onclick="showPage('observatory');return false;">Observatory</a>
+  <a href="#" onclick="showPage('research');return false;">Research</a>
+  <a href="#resources">Resources</a><a href="#" onclick="showPage('references');return false;">References</a><a href="https://www.youtube.com/@ALMCompass" target="_blank" rel="noopener">YouTube &nearr;</a>
+  <a href="#" onclick="showPage('about');return false;">About</a>
+  <a href="#" class="mobile-cta" onclick="openSubModal();return false;">Subscribe Free</a>
 </div>
 <div id="page-home">
 
@@ -1809,13 +1936,12 @@
 <div class="hero">
   <div class="hero-inner">
     <div class="hero-left">
-      <div class="hero-eyebrow">almcompass.com — Free. Open. Practitioner-authored.</div>
-      <div class="hero-title"><span class="g">Navigate</span></div>
-      <div class="hero-subtitle">the Balance Sheet.</div>
-      <div class="hero-desc">The open knowledge hub for Asset-Liability Management. Theory, regulation, and quantitative methods — in one place, for practitioners.</div>
+      <div class="hero-eyebrow">Independent thinking. Practical ALM.</div>
+      <h1 class="hero-heading"><span>Navigate</span><br>the Balance Sheet.</h1>
+      <div class="hero-desc">Understand the risks. Connect the ideas. Put the balance sheet in perspective. Training, research, and practical resources for Asset-Liability Management.</div>
       <div class="hero-actions">
         <a href="#" onclick="showPage('training');window.scrollTo(0,0);return false;" class="btn-primary">Explore Training</a>
-        <a href="#" onclick="showPage('observatory');window.scrollTo(0,0);return false;" class="btn-secondary">Banks Analysis</a>
+        <a href="#" onclick="showPage('resources');return false;" class="btn-secondary">Browse resources</a>
       </div>
     </div>
     <div class="hero-right">
@@ -1825,125 +1951,66 @@
 
 </div>
 
-<!-- LATEST STRIP -->
-<div class="latest-strip">
-  <span class="latest-strip-label">Latest</span>
-  <a href="#" onclick="showPage('observatory');window.scrollTo(0,0);return false;">Observatory: HSBC · MSBAL · JPM — FY2025 analysis</a>
-  <span class="sep">·</span>
-  <a href="#" onclick="showPage('training');window.scrollTo(0,0);return false;">New training: Understand a Bank&rsquo;s Business (14 slides)</a>
-  <span class="sep">·</span>
-  <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6717060" target="_blank">Working paper v0.6 on SSRN</a>
-</div>
-
-<!-- PILLARS -->
-<section>
-  <div class="section-header">
-    <div class="section-label">01 — The Hub</div>
-    <div class="section-rule"></div>
-  </div>
-  <div class="section-title">Four pillars of <span class="g">ALM knowledge.</span></div>
-  <div class="section-desc">Everything a practitioner needs — concepts, models, research, and regulatory frameworks — in one open resource.</div>
-  <div class="pillars-grid reveal">
-    <div class="pillar-card" onclick="showPage('training');window.scrollTo(0,0);" style="cursor:pointer;">
-      <div class="pillar-bar"></div>
-      <div class="pillar-name">Concepts</div>
-      <div class="pillar-sub">The ALM training courses.</div>
-      <div class="pillar-arrow"></div>
-    </div>
-    <div class="pillar-card" onclick="showPage('training');window.scrollTo(0,0);" style="cursor:pointer;">
-      <div class="pillar-bar"></div>
-      <div class="pillar-name">Training</div>
-      <div class="pillar-sub">Micro-courses on the core risks.</div>
-      <div class="pillar-arrow"></div>
-    </div>
-    <div class="pillar-card" onclick="document.getElementById('research-anchor').scrollIntoView({behavior:'smooth'});" style="cursor:pointer;">
-      <div class="pillar-bar"></div>
-      <div class="pillar-name">Research</div>
-      <div class="pillar-sub">Articles &amp; the working paper.</div>
-      <div class="pillar-arrow"></div>
-    </div>
-    <div class="pillar-card" onclick="showPage('references');window.scrollTo(0,0);" style="cursor:pointer;">
-      <div class="pillar-bar"></div>
-      <div class="pillar-name">References</div>
-      <div class="pillar-sub">Regulations, programmes, texts.</div>
-      <div class="pillar-arrow"></div>
-    </div>
-  </div>
-</section>
-
-
-<!-- OBSERVATORY -->
-<section style="background:var(--off-white)">
-  <div class="section-header">
-    <div class="section-label">02 — The Observatory</div>
-    <div class="section-rule"></div>
-  </div>
-  <div class="section-title"><span class="g">Banks Analysis.</span></div>
-  <div class="section-desc">Independent treasury analysis of named banks, built entirely from public disclosures — HKMA returns and global financial reports. Deposit and loan trends, capital and liquidity ratios, RWAs, and IRRBB.</div>
-  <div class="tools-grid reveal">
-    <div class="tool-card" onclick="showPage('observatory');window.scrollTo(0,0);" style="cursor:pointer;">
-      <div class="tool-status"><span class="status-dot live"></span><span class="live-text">Updated FY2025</span></div>
-      <div class="tool-name">HSBC<br>Hong Kong</div>
-      <div style="font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.6;margin-top:4px;">Total assets HK$11.7tn · CET1 19.1% · A/D ratio 51.3%. Capital deployment and the output floor.</div>
-      <div class="tool-launch">View Analysis</div>
-    </div>
-    <div class="tool-card" onclick="showPage('observatory');window.scrollTo(0,0);" style="cursor:pointer;background:var(--off-white);">
-      <div class="tool-status"><span class="status-dot live"></span><span class="live-text">Updated FY2025</span></div>
-      <div class="tool-name">Morgan Stanley<br>Bank Asia</div>
-      <div style="font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.6;margin-top:4px;">Loans +27% · CET1 44% · liquidity ratios compressing. UHNW deposit behaviour.</div>
-      <div class="tool-launch">View Analysis</div>
-    </div>
-    <div class="tool-card" onclick="showPage('observatory');window.scrollTo(0,0);" style="cursor:pointer;background:var(--off-white);">
-      <div class="tool-status"><span class="status-dot live"></span><span class="live-text">Updated FY2025</span></div>
-      <div class="tool-name">J.P. Morgan<br>Private Bank HK</div>
-      <div style="font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.6;margin-top:4px;">Total assets HK$171.6bn · fees +17%. The AUM-fee model as growth engine.</div>
-      <div class="tool-launch">View Analysis</div>
-    </div>
-  </div>
-</section>
-
+<div class="latest-strip"><span class="latest-strip-label">On the desk</span><a href="Basel_III_Endgame_Treasurers_Guide.pdf" target="_blank" rel="noopener">Basel III Endgame &mdash; the Treasurer's guide &nearr;</a><span class="sep">/</span><a href="#resources">The ALM Dictionary &amp; more resources &rarr;</a></div>
+<section class="learning-section"><div class="section-header"><div class="section-label">01 / Build your understanding</div><div class="section-rule"></div></div><div class="section-title">From first principles<br>to <span class="g">Treasury practice.</span></div><div class="section-desc">Follow the courses, keep a reference close, and explore the research behind better balance-sheet decisions.</div><div class="path-grid">
+<a class="path-card" href="#training"><span class="path-number">01</span><h3>Learn the fundamentals.</h3><p>Start with how a bank makes money, then explore liquidity, capital, and interest rate risk.</p><span>Explore training &rarr;</span></a>
+<a class="path-card" href="#resources"><span class="path-number">02</span><h3>Keep a reference close.</h3><p>Practical guides and the ALM Dictionary, ready to read alongside your day-to-day work.</p><span>Browse resources &rarr;</span></a>
+<a class="path-card" href="#research"><span class="path-number">03</span><h3>Go deeper.</h3><p>Practitioner articles, quantitative methods, and the ALM Efficient Frontier working paper.</p><span>Read the research &rarr;</span></a></div></section>
+<section class="featured-resources"><div class="section-header"><div class="section-label">02 / The practitioner's desk</div><div class="section-rule"></div></div><div class="section-title">Ideas you can <span class="g">work with.</span></div><div class="section-desc">Read, reference, and watch. A growing collection for the ALM practitioner.</div><div class="resource-grid">
+<a class="resource-card guide-card" href="Basel_III_Endgame_Treasurers_Guide.pdf" target="_blank" rel="noopener"><span class="kicker">Practitioner guide / PDF</span><div class="resource-symbol" aria-hidden="true">III<span>BASEL</span></div><h3>Basel III Endgame</h3><p>A Treasurer's guide to the final rule and its implications for Treasury and ALM.</p><span class="resource-link">Open the guide &nearr;</span></a>
+<a class="resource-card dictionary-card" href="ALM%20Dictionary.pdf" target="_blank" rel="noopener"><span class="kicker">Desk reference / PDF</span><div class="resource-symbol" aria-hidden="true">Aa<span>ALM / TREASURY</span></div><h3>The ALM Dictionary</h3><p>A reference to keep alongside your training: the language of Treasury and balance-sheet management.</p><span class="resource-link">Open the dictionary &nearr;</span></a>
+<a class="resource-card video-card" href="https://www.youtube.com/@ALMCompass" target="_blank" rel="noopener"><span class="kicker">Watch &amp; learn / YouTube</span><div class="resource-symbol" aria-hidden="true">▷<span>ALM COMPASS</span></div><h3>A different way to learn.</h3><p>Visit ALM Compass on YouTube for another perspective on the balance sheet.</p><span class="resource-link">Explore the channel &nearr;</span></a></div></section>
+<div class="observatory-banner"><div><div class="kicker">The Observatory / Under construction</div><h2>A closer look at the banking landscape.</h2><p>Bank comparisons and disclosure analysis are in development.</p></div><a href="#observatory">See what's coming &rarr;</a></div>
 <!-- RESEARCH -->
 <section id="research-anchor">
   <div class="section-header">
     <div class="section-label">03 — Research &amp; Articles</div>
     <div class="section-rule"></div>
   </div>
-  <div class="section-title"><span class="g">Practitioner Research.</span></div>
-  <div class="section-desc">Long-form articles and a working paper on ALM topics — rigorous, accessible, and practitioner-authored.</div>
-  <div class="research-layout reveal">
+  <div class="section-title"><span class="g">Author’s research and articles.</span></div>
+  <div class="section-desc">Long-form articles and a working paper on ALM topics.</div>
+  <div class="latest-articles"><a class="article-row" href="https://www.linkedin.com/pulse/basel-iii-endgame-what-final-rule-means-treasury-alm-morales-cfa-hwbjc/" target="_blank" rel="noopener"><div class="article-num">Latest</div><div><div class="new-article-title">Basel III Endgame: What the Final Rule Means for Treasury &amp; ALM</div><div class="new-article-topic">Regulation / Treasury</div></div><div class="article-tag">Read &nearr;</div></a><a class="article-row" href="https://www.linkedin.com/pulse/bayesian-statistics-liquidity-risk-management-daniel-morales-cfa-b8sjf/" target="_blank" rel="noopener"><div class="article-num">Latest</div><div><div class="new-article-title">Bayesian Statistics in Liquidity Risk Management</div><div class="new-article-topic">Quantitative methods / Liquidity</div></div><div class="article-tag">Read &nearr;</div></a></div><div class="research-layout reveal">
     <div>
       <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);padding-bottom:16px;border-bottom:1px solid var(--rule);margin-bottom:0">Series — The ALM Efficient Frontier</div>
       <div class="article-list">
-        <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-1-why-banks-leave-money-morales-cfa-8fmac/" target="_blank" style="text-decoration:none;color:inherit;">
+        <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-1-why-banks-leave-money-morales-cfa-8fmac/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
           <div class="article-num">Part 01</div>
           <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">Why Banks Leave Money on the Table</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">The conservative trap and the efficient frontier hypothesis</div></div>
           <div class="article-tag">Read ↗</div>
         </a>
-        <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-2-objective-constraints-morales-cfa-9scyf/" target="_blank" style="text-decoration:none;color:inherit;">
+        <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-2-objective-constraints-morales-cfa-9scyf/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
           <div class="article-num">Part 02</div>
           <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">The Objective &amp; Constraints</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">Defining the optimisation problem for the balance sheet</div></div>
           <div class="article-tag">Read ↗</div>
         </a>
-        <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-3-lemonade-stand-analogy-morales-cfa-tgcwc/" target="_blank" style="text-decoration:none;color:inherit;">
+        <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-3-lemonade-stand-analogy-morales-cfa-tgcwc/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
           <div class="article-num">Part 03</div>
           <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">The Lemonade Stand Analogy</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">KKT optimisation explained in plain language</div></div>
           <div class="article-tag">Read ↗</div>
         </a>
-        <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-4-balance-sheet-daniel-morales-cfa-ndpkc/" target="_blank" style="text-decoration:none;color:inherit;">
+        <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-4-balance-sheet-daniel-morales-cfa-ndpkc/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
           <div class="article-num">Part 04</div>
           <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">The Balance Sheet Base Case</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">Full tables, equations, and a USD 100bn worked example</div></div>
           <div class="article-tag">Read ↗</div>
         </a>
-        <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-5-optimisation-daniel-morales-cfa-nhzvc/" target="_blank" style="text-decoration:none;color:inherit;">
+        <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-5-optimisation-daniel-morales-cfa-nhzvc/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
           <div class="article-num">Part 05</div>
           <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">The Optimisation</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">Two levers, the feasible region, and shadow prices</div></div>
           <div class="article-tag">Read ↗</div>
         </a>
-        <div class="article-row" style="opacity:0.5;">
+        <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-6-solving-ai-idea-daniel-morales-cfa-vg49c/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
           <div class="article-num">Part 06</div>
-          <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">Agentic AI Architecture</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">A multi-agent orchestrator for the constrained balance sheet</div></div>
-          <div class="article-tag soon">Forthcoming</div>
-        </div>
+          <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">Solving with A.I (Idea)</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">An agentic AI architecture for the constrained balance sheet</div></div>
+          <div class="article-tag">Read ↗</div>
+        </a>
+      </div>
+      <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);padding-bottom:16px;border-bottom:1px solid var(--rule);margin-bottom:0;margin-top:48px">Standalone Articles</div>
+      <div class="article-list">
+        <a class="article-row" href="https://www.linkedin.com/pulse/capital-optimisation-banks-daniel-morales-cfa-j0cyc/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+          <div class="article-num">New</div>
+          <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">Capital Optimisation in Banks</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">RWA efficiency, CET1 levers, and the cost of capital on the balance sheet</div></div>
+          <div class="article-tag">Read ↗</div>
+        </a>
       </div>
     </div>
     <div class="research-sidebar">
@@ -1956,7 +2023,7 @@
           <div class="sidebar-meta-row"><div class="smr-key">Author</div><div style="font-size:12px;font-weight:500;color:var(--text-primary);">D. Morales Chavez, CFA</div></div>
           <div class="sidebar-meta-row"><div class="smr-key">Host</div><div style="font-size:12px;font-weight:500;color:var(--text-primary);">SSRN</div></div>
         </div>
-        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6717060" target="_blank" class="sidebar-btn">Read on SSRN →</a>
+        <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6717060" target="_blank" rel="noopener" class="sidebar-btn">Read on SSRN →</a>
       </div>
     </div>
   </div>
@@ -1991,11 +2058,11 @@
   <div class="footer-brand">The <span>ALM Compass</span> · almcompass.com</div>
   <ul class="footer-links">
     <li><a href="#" onclick="showPage('observatory');window.scrollTo(0,0);return false;">Observatory</a></li>
-    <li><a href="#" onclick="goToResearch();return false;">Research</a></li>
+    <li><a href="#" onclick="showPage('research');return false;">Research</a></li>
     <li><a href="#" onclick="showPage('about');window.scrollTo(0,0);return false;">About</a></li>
-    <li><a href="mailto:info@almcompass.com">Contact</a></li>
-    <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6717060" target="_blank">SSRN Paper</a></li>
-    <li><a href="https://danielmc21.github.io/ALM/" target="_blank">Dashboard</a></li>
+    <li><a href="#resources">Resources</a></li><li><a href="https://www.youtube.com/@ALMCompass" target="_blank" rel="noopener">YouTube &nearr;</a></li><li><a href="mailto:info@almcompass.com">Contact</a></li>
+    <li><a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6717060" target="_blank" rel="noopener">SSRN Paper</a></li>
+    <li><a href="https://danielmc21.github.io/ALM/" target="_blank" rel="noopener">Dashboard</a></li>
   </ul>
   <div class="footer-cred">© 2026 Daniel Morales Chavez, CFA</div>
 </footer>
@@ -2029,8 +2096,8 @@
           <div style="font-size:12px;font-weight:300;color:var(--text-secondary);margin-bottom:16px;">Treasury &amp; ALM Professional</div>
           <div class="cred-badges"><div class="badge">CFA</div><div class="badge">TMA</div></div>
           <div class="author-links">
-            <a href="https://www.linkedin.com/in/danielmc21" target="_blank" class="author-link">LinkedIn</a>
-            <a href="https://github.com/danielmc21" target="_blank" class="author-link">GitHub</a>
+            <a href="https://www.linkedin.com/in/danielmc21" target="_blank" rel="noopener" class="author-link">LinkedIn</a>
+            <a href="https://github.com/danielmc21" target="_blank" rel="noopener" class="author-link">GitHub</a><a href="https://www.youtube.com/@ALMCompass" target="_blank" rel="noopener" class="author-link">YouTube</a>
           </div>
           <a href="mailto:info@almcompass.com" class="author-link" style="display:block;margin-top:8px;">info@almcompass.com</a>
         </div>
@@ -2042,27 +2109,27 @@
       <div style="font-size:15px;font-weight:300;color:var(--text-secondary);line-height:1.85;max-width:640px;">
         <p style="margin-bottom:18px;">Daniel Morales Chavez is a Treasury and Asset-Liability Management professional with around twelve years of experience across global banking and Fortune 500 institutions, spanning interest rate risk in the banking book, liquidity risk, balance sheet management, behavioural deposit modelling, and ALCO governance under Treasury and Finance functions such as FP&amp;A, Controlling, Accounting and Taxes.</p>
         <p style="margin-bottom:18px;">He is a <strong>CFA Charterholder</strong> and a member of the <strong>Hong Kong Treasury Management Association</strong>, with deep expertise in regulatory frameworks including Basel III and the HKMA Supervisory Policy Manuals in IRRBB and liquidity practice.</p>
-        <p>The ALM Compass is his independent initiative to build an open knowledge hub he wished existed when he entered the field &mdash; and free everywhere.</p>
+        <p>The ALM Compass is his independent initiative to build an open knowledge hub he wished existed when he entered the field &mdash; with practical learning, independent research, and resources for the field.</p>
       </div>
       <div class="author-work-title">Published Work</div>
       <div class="author-work-grid">
         <div class="work-item">
           <div class="work-type">Article Series</div>
           <div class="work-name">The ALM Efficient Frontier</div>
-          <div style="font-size:12px;font-weight:300;color:var(--text-secondary);line-height:1.6;margin-bottom:4px;">A five-part practitioner series on constrained optimisation of the bank balance sheet using a KKT framework.</div>
-          <a href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-1-why-banks-leave-money-morales-cfa-8fmac/" target="_blank" class="work-link">Read on LinkedIn</a>
+          <div style="font-size:12px;font-weight:300;color:var(--text-secondary);line-height:1.6;margin-bottom:4px;">A six-part practitioner series on constrained optimisation of the bank balance sheet using a KKT framework.</div>
+          <a href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-1-why-banks-leave-money-morales-cfa-8fmac/" target="_blank" rel="noopener" class="work-link">Read on LinkedIn</a>
         </div>
         <div class="work-item">
           <div class="work-type">Working Paper</div>
           <div class="work-name">KKT Optimisation Framework</div>
           <div style="font-size:12px;font-weight:300;color:var(--text-secondary);line-height:1.6;margin-bottom:4px;">The academic companion paper &mdash; from Markowitz to agentic AI on the balance sheet. Draft on SSRN.</div>
-          <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6717060" target="_blank" class="work-link">Read on SSRN</a>
+          <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6717060" target="_blank" rel="noopener" class="work-link">Read on SSRN</a>
         </div>
         <div class="work-item">
           <div class="work-type">Interactive Tool</div>
           <div class="work-name">ALM Frontier Dashboard</div>
           <div style="font-size:12px;font-weight:300;color:var(--text-secondary);line-height:1.6;margin-bottom:4px;">Interactive KKT optimisation with live constraints, shadow prices, and a 3D surface.</div>
-          <a href="https://danielmc21.github.io/ALM/" target="_blank" class="work-link">Launch Tool</a>
+          <a href="https://danielmc21.github.io/ALM/" target="_blank" rel="noopener" class="work-link">Launch Tool</a>
         </div>
       </div>
     </div>
@@ -2073,712 +2140,14 @@
 </div>
 
 <!-- OBSERVATORY PAGE -->
-<div id="page-observatory" style="display:none">
-  <div class="training-page">
-    <div class="training-hero">
-      <div class="training-hero-eyebrow">almcompass.com / Observatory</div>
-      <div class="training-hero-title">The ALM <span class="g">Observatory.</span></div>
-      <div class="training-hero-desc">A structured collection of public disclosures from banks in Hong Kong and internationally, read through a Treasury and ALM lens.</div>
-      <div style="margin-top:24px;font-size:11px;font-weight:300;color:var(--text-muted);border:1px solid var(--rule);padding:12px 16px;display:inline-block;">
-        <strong style="color:var(--text-secondary);font-weight:600;">Methodology:</strong> All figures sourced from public annual reports and HKMA disclosures. Analysis and commentary are independent and for educational purposes only &mdash; not investment advice.
-      </div>
-    </div>
-
-    <!-- Region toggle -->
-    <div class="obs-toggle-wrap">
-      <div class="obs-toggle">
-        <button class="active" id="obs-tab-hk" onclick="selectRegion('hk')">Hong Kong</button>
-        <button id="obs-tab-intl" onclick="selectRegion('intl')">International</button>
-      </div>
-    </div>
-
-
-    <!-- HONG KONG REGION -->
-    <div class="obs-region active" id="obs-region-hk">
-    <!-- HK COMPARISON TABLE -->
-    <div style="padding: 40px 0 0;">
-      <div class="obs-fx-bar">
-        <div class="obs-fx-label">FY2025 Balance Sheet Comparison &mdash; Hong Kong</div>
-        <div class="obs-fx-right">
-          <div style="font-size:11px;color:var(--text-muted);">Display in:</div>
-          <div class="obs-ccy-toggle">
-            <button class="active" id="ccy-usd" onclick="setCcy('usd')">USD</button>
-            <button id="ccy-hkd" onclick="setCcy('hkd')">HKD</button>
-          </div>
-        </div>
-      </div>
-      <div class="obs-compare2" style="min-width:900px;">
-        <table>
-          <thead>
-            <tr><th style="min-width:160px;">Metric</th><th>HSBC HK</th><th>BOCHK</th><th>Hang Seng</th><th>MS Bank Asia</th><th>JPM PB HK<sup>3</sup></th><th>BofA HK<sup>3</sup></th><th>GS Asia Bank<sup>4</sup></th></tr>
-          </thead>
-          <tbody>
-
-<tr style="background:var(--off-white)"><td style="font-size:10px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:var(--text-muted);">Entity type</td><td style="font-size:11px;line-height:1.4;">LI Cat 1<br><span style="font-size:9px;color:var(--text-muted)">LCR/NSFR</span></td>
-<td style="font-size:11px;line-height:1.4;">LI Cat 1<br><span style="font-size:9px;color:var(--text-muted)">LCR/NSFR</span></td>
-<td style="font-size:11px;line-height:1.4;">LI Cat 1<br><span style="font-size:9px;color:var(--text-muted)">LCR/NSFR</span></td>
-<td style="font-size:11px;line-height:1.4;">LI Cat 1<br><span style="font-size:9px;color:var(--text-muted)">LMR/CFR</span></td>
-<td style="font-size:11px;line-height:1.4;">Branch<br><span style="font-size:9px;color:var(--text-muted)">LMR/CFR</span></td>
-<td style="font-size:11px;line-height:1.4;">Branch<br><span style="font-size:9px;color:var(--text-muted)">LMR/CFR</span></td>
-<td style="font-size:11px;line-height:1.4;">LI Cat 2<br><span style="font-size:9px;color:var(--text-muted)">LMR only</span></td></tr>
-<tr class="row-group-header"><td colspan="8">Balance Sheet</td></tr>
-<tr><td>Total Assets</td><td id="hk-total_assets-hsbc">$1,501.7bn</td><td id="hk-total_assets-bochk">$547.2bn</td><td id="hk-total_assets-hangseng">$233.8bn</td><td id="hk-total_assets-ms">$9.4bn</td><td id="hk-total_assets-jpm">$22.1bn</td><td id="hk-total_assets-bofa">$11.7bn</td><td id="hk-total_assets-gs">$0.2bn</td></tr>
-<tr><td>Customer Deposits</td><td id="hk-customer_deposits-hsbc">$912.2bn</td><td id="hk-customer_deposits-bochk">$378.7bn</td><td id="hk-customer_deposits-hangseng">$164.9bn</td><td id="hk-customer_deposits-ms">$6.9bn</td><td id="hk-customer_deposits-jpm">$15.2bn</td><td id="hk-customer_deposits-bofa">$6.8bn</td><td id="hk-customer_deposits-gs"><$0.0bn</td></tr>
-<tr><td>Intercompany Funding<sup>2</sup></td><td id="hk-intercompany_funding-hsbc">$49.8bn</td><td id="hk-intercompany_funding-bochk"><span class="pending">Pending</span></td><td id="hk-intercompany_funding-hangseng">$3.6bn</td><td id="hk-intercompany_funding-ms">$0.8bn</td><td id="hk-intercompany_funding-jpm">$0.4bn</td><td id="hk-intercompany_funding-bofa">$4.6bn</td><td id="hk-intercompany_funding-gs"><$0.0bn</td></tr>
-<tr><td>Loans &amp; Advances</td><td id="hk-loans_and_advances-hsbc">$468.1bn</td><td id="hk-loans_and_advances-bochk">$219.5bn</td><td id="hk-loans_and_advances-hangseng">$101.2bn</td><td id="hk-loans_and_advances-ms">$5.7bn</td><td id="hk-loans_and_advances-jpm">$2.6bn</td><td id="hk-loans_and_advances-bofa">$2.9bn</td><td id="hk-loans_and_advances-gs"><span class="na">n/a</span></td></tr>
-<tr><td>HQLA / Liquid Assets</td><td id="hk-hqla-hsbc">$277.6bn</td><td id="hk-hqla-bochk">$142.3bn</td><td id="hk-hqla-hangseng">$62.5bn</td><td id="hk-hqla-ms"><span class="na">n/d</span></td><td id="hk-hqla-jpm"><span class="na">n/a</span></td><td id="hk-hqla-bofa">$2.4bn</td><td id="hk-hqla-gs"><span class="na">n/a</span></td></tr>
-<tr><td>Intercompany Lending<sup>2</sup></td><td id="hk-intercompany_lending-hsbc">$24.7bn</td><td id="hk-intercompany_lending-bochk"><span class="pending">Pending</span></td><td id="hk-intercompany_lending-hangseng">$6.1bn</td><td id="hk-intercompany_lending-ms"><$0.0bn</td><td id="hk-intercompany_lending-jpm">$11.7bn</td><td id="hk-intercompany_lending-bofa">$4.5bn</td><td id="hk-intercompany_lending-gs">&lt;$0.1bn</td></tr>
-<tr class="row-group-header"><td colspan="8">Liquidity Ratios</td></tr>
-<tr><td>LCR</td><td>149.0%</td><td>184.4%</td><td>306.2%</td><td><span class="na">n/d</span></td><td><span class="na">n/a</span></td><td><span class="na">n/a</span></td><td><span class="na">n/a</span></td></tr>
-<tr><td>LMR (HKMA)</td><td><span class="na">n/d</span></td><td><span class="na">n/a</span></td><td><span class="na">n/a</span></td><td>61%</td><td>61.1%</td><td>64.3%</td><td>160.0%</td></tr>
-<tr><td>NSFR</td><td>147.7%</td><td>142.3%</td><td>177.8%</td><td><span class="na">n/d</span></td><td><span class="na">n/a</span></td><td><span class="na">n/a</span></td><td><span class="na">n/a</span></td></tr>
-<tr><td>CFR (HKMA)</td><td><span class="na">n/d</span></td><td><span class="na">n/a</span></td><td><span class="na">n/a</span></td><td>135%</td><td>342.8%</td><td>428.9%</td><td><span class="na">n/a</span></td></tr>
-<tr class="row-group-header"><td colspan="8">Capital</td></tr>
-<tr><td>CET1 Capital</td><td id="hk-cet1_capital-hsbc">$72.4bn</td><td id="hk-cet1_capital-bochk">$38.0bn</td><td id="hk-cet1_capital-hangseng">$15.9bn</td><td id="hk-cet1_capital-ms">$2.2bn</td><td id="hk-cet1_capital-jpm"><span class="na">n/a</span></td><td id="hk-cet1_capital-bofa"><span class="na">n/a</span></td><td id="hk-cet1_capital-gs">$0.1bn</td></tr>
-<tr><td>Total RWA</td><td id="hk-total_rwa-hsbc">$380.2bn</td><td id="hk-total_rwa-bochk">$158.3bn</td><td id="hk-total_rwa-hangseng">$68.3bn</td><td id="hk-total_rwa-ms">$4.9bn</td><td id="hk-total_rwa-jpm"><span class="na">n/a</span></td><td id="hk-total_rwa-bofa"><span class="na">n/a</span></td><td id="hk-total_rwa-gs">$0.1bn</td></tr>
-<tr><td>CET1 Ratio</td><td>19.1%</td><td>24.0%</td><td>23.3%</td><td>44%</td><td><span class="na">n/a</span></td><td><span class="na">n/a</span></td><td>282.2%</td></tr>
-<tr class="row-group-header"><td colspan="8">Interest Rate Risk</td></tr>
-<tr><td>IRE / EVE (Δ200bp)<sup>5</sup></td><td id="hk-eve_200bp-hsbc"><span class="na">n/d</span></td><td id="hk-eve_200bp-bochk"><span class="na">n/a</span></td><td id="hk-eve_200bp-hangseng"><span class="na">n/d</span></td><td id="hk-eve_200bp-ms">&lt;$0.1bn loss</td><td id="hk-eve_200bp-jpm"><span class="na">n/a</span></td><td id="hk-eve_200bp-bofa"><span class="na">n/a</span></td><td id="hk-eve_200bp-gs"><$0.0bn</td></tr>
-
-          </tbody>
-        </table>
-      </div>
-      <div class="obs-footnote">
-          <sup>1</sup> Balance sheet at 31 Dec 2025 unless stated.&nbsp;&nbsp;
-          <sup>2</sup> Intercompany items reflect amounts due to/from group entities; eliminated on consolidation for Category 1 locally incorporated banks — figures shown may reflect solo or unconsolidated basis where disclosed.&nbsp;&nbsp;
-          <sup>3</sup> Branch entity — standalone capital ratios not applicable; LMR/CFR reported rather than LCR/NSFR.&nbsp;&nbsp;
-          <sup>4</sup> Goldman Sachs Asia Bank Ltd: Category 2 restricted licence bank; LMR only; CET1 ratio 282% reflects very low RWA relative to capital; no customer loan book.&nbsp;&nbsp;
-          <sup>5</sup> EVE/IRE under +200bp parallel shock; n/d = not disclosed in public document.&nbsp;&nbsp;
-          <span id="obs-fx-note">FX: HKD converted at USD/HKD 7.78 (HK peg, FY2025). Branch USD figures (MS Bank Asia) shown as reported; HKD derived.</span>
-          All figures from public FY2025 disclosures. LI = locally incorporated. Cat 1/2 = HKMA category. Independent analysis — not investment advice.
-        </div>
-    </div>
-
-      <!-- Bank selector -->
-    <div class="course-grid" style="grid-template-columns: repeat(4, 1fr);">
-      <div class="course-card active" id="bank-card-hsbc" onclick="selectBank('hsbc')">
-        <div class="course-num">FY2025</div>
-        <div class="bank-mono">HSBC</div>
-        <div class="course-name">HSBC<br>Hong Kong</div>
-        <div class="course-meta">Capital surplus, output floor, and the A/D deployment gap.</div>
-        <div class="course-slides-count">6 Slides</div>
-      </div>
-      <div class="course-card" id="bank-card-bochk" onclick="selectBank('bochk')">
-        <div class="course-num">FY2025</div>
-        <div class="bank-mono">BOC</div>
-        <div class="course-name">Bank of China<br>(Hong Kong)</div>
-        <div class="course-meta">CET1 24%, LCR 184%, NSFR 142%. Strong capital and liquidity buffers.</div>
-        <div class="course-slides-count">In development</div>
-      </div>
-      <div class="course-card" id="bank-card-hangseng" onclick="selectBank('hangseng')">
-        <div class="course-num">FY2025</div>
-        <div class="bank-mono">HSB</div>
-        <div class="course-name">Hang Seng<br>Bank</div>
-        <div class="course-meta">CET1 23.3%, LCR 306%. RWA fell 22% on Basel III reforms.</div>
-        <div class="course-slides-count">In development</div>
-      </div>
-      <div class="course-card" id="bank-card-ms" onclick="selectBank('ms')">
-        <div class="course-num">FY2025</div>
-        <div class="bank-mono">MS</div>
-        <div class="course-name">Morgan Stanley<br>Bank Asia</div>
-        <div class="course-meta">Rapid loan growth and liquidity ratio compression.</div>
-        <div class="course-slides-count">6 Slides</div>
-      </div>
-      <div class="course-card" id="bank-card-jpm" onclick="selectBank('jpm')">
-        <div class="course-num">FY2025</div>
-        <div class="bank-mono">JPM</div>
-        <div class="course-name">J.P. Morgan<br>Private Bank</div>
-        <div class="course-meta">The AUM-fee model as the P&amp;L growth engine.</div>
-        <div class="course-slides-count">5 Slides</div>
-      </div>
-      <div class="course-card" id="bank-card-bofa" onclick="selectBank('bofa')">
-        <div class="course-num">FY2025</div>
-        <div class="bank-mono">BAC</div>
-        <div class="course-name">Bank of America<br>HK Branch</div>
-        <div class="course-meta">LMR 64%, CFR 429%. Branch with heavy intercompany flows.</div>
-        <div class="course-slides-count">In development</div>
-      </div>
-      <div class="course-card" id="bank-card-gs" onclick="selectBank('gs')">
-        <div class="course-num">FY2025</div>
-        <div class="bank-mono">GS</div>
-        <div class="course-name">Goldman Sachs<br>Asia Bank</div>
-        <div class="course-meta">Category 2 restricted licence bank. LMR 160%, CET1 282%.</div>
-        <div class="course-slides-count">In development</div>
-      </div>
-      <div class="course-card" id="bank-card-hksoon" onclick="return false;" style="cursor:default;opacity:0.45;">
-        <div class="course-num">Coming Soon</div>
-        <div class="bank-mono" style="opacity:0.5;">+</div>
-        <div class="course-name">More HK Banks</div>
-        <div class="course-meta">Standard Chartered HK and others to follow.</div>
-        <div class="course-slides-count" style="color:var(--text-muted);">In Preparation</div>
-      </div>
-    </div>
-
-    <!-- Slideshow -->
-    <div class="slideshow">
-      <div class="slide-frame">
-        <div class="slide-progress"><div class="slide-progress-fill" id="obs-progress-fill" style="width:16.6%"></div></div>
-
-        <!-- ===== HSBC ===== -->
-        <div class="bank-slides" id="bankslides-hsbc">
-          <div class="slide-content active">
-            <div class="slide-tag">HSBC Hong Kong &middot; FY2025 &middot; Slide 1 of 6</div>
-            <div class="slide-title">HSBC HK &mdash; <span class="g">FY2025 Snapshot</span></div>
-            <div class="slide-body">
-              <div class="slide-twocol">
-                <div>
-                  <div class="slide-col-label">Balance Sheet</div>
-                  <ul class="slide-list">
-                    <li><strong>Total Assets:</strong> HK$11.7tn (+6.7% YoY)</li>
-                    <li><strong>NII:</strong> HK$128.4bn (+9.2% YoY)</li>
-                    <li><strong>NIM:</strong> 1.68% (1.63% in 2024)</li>
-                  </ul>
-                </div>
-                <div>
-                  <div class="slide-col-label">Ratios</div>
-                  <ul class="slide-list">
-                    <li><strong>CET1 (HKMA):</strong> 19.1% (16.3% in 2024)</li>
-                    <li><strong>ROTE:</strong> 16.9% (18.2% in 2024)</li>
-                    <li><strong>Advances/Deposits:</strong> 51.3% (53.2% in 2024)</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">HSBC Hong Kong &middot; Capital &middot; Slide 2 of 6</div>
-            <div class="slide-title">A <span class="g">Capital Surplus</span> Story</div>
-            <div class="slide-body">
-              <p>CET1 climbed to <strong>19.1%</strong> &mdash; roughly <strong>450bps above the Group target</strong>. Two forces drove it: RWAs fell HK$209bn (&minus;6.6%) on Basel III reform, while equity grew.</p>
-              <div class="slide-callout">Idle capital is a structural drag on RoTE. A bank holding capital well above target is, in effect, leaving return on equity unrealised. The strategic question: deploy, distribute, or hold?</div>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">HSBC Hong Kong &middot; Liquidity &middot; Slide 3 of 6</div>
-            <div class="slide-title">The <span class="g">Deployment Gap</span></div>
-            <div class="slide-body">
-              <p>The advances-to-deposits ratio fell to <strong>51.3%</strong>. Deposits grew +8.1% while loans grew only +4.3% &mdash; the gap is widening.</p>
-              <p>That leaves an estimated <strong>HK$3.6tn sub-deployed</strong> &mdash; funding raised but not lent out, sitting in lower-yielding assets.</p>
-              <div class="slide-callout">A low A/D ratio is safe but expensive. The question is whether deposit pricing is capturing the optimal balance between funding cost and balance sheet deployment.</div>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">HSBC Hong Kong &middot; Capital &middot; Slide 4 of 6</div>
-            <div class="slide-title">The <span class="g">Output Floor</span> Risk</div>
-            <div class="slide-body">
-              <p>From January 2025, the Basel III output floor began phasing in. HSBC HK runs <strong>advanced IRB</strong> for the majority of its credit risk &mdash; exactly the portfolios most exposed to floor-driven RWA inflation.</p>
-              <p>RWA inflation accelerates late in the phase-in period, making <strong>asset-mix steering</strong> a capital efficiency priority over the coming years.</p>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">HSBC Hong Kong &middot; Earnings &middot; Slide 5 of 6</div>
-            <div class="slide-title">The <span class="g">RoTE Drag</span></div>
-            <div class="slide-body">
-              <p>RoTE fell to 16.9% from 18.2%. Two drags explain most of it:</p>
-              <ul class="slide-list">
-                <li>A <strong>HK$17.2bn one-off</strong> (BoCom dilution and impairment)</li>
-                <li>An equity base up <strong>+4.1%</strong>, diluting the denominator</li>
-              </ul>
-              <p>Strip out the one-off and the underlying franchise remains highly profitable &mdash; but the growing capital base is the structural question.</p>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">HSBC Hong Kong &middot; Summary &middot; Slide 6 of 6</div>
-            <div class="slide-title">Key <span class="g">Takeaways</span></div>
-            <div class="slide-body">
-              <ul class="slide-list">
-                <li>Strong capital position &mdash; CET1 ~450bps above target</li>
-                <li>Widening deployment gap &mdash; A/D at 51.3%, HK$3.6tn sub-deployed</li>
-                <li>Output floor will pressure IRB RWAs through the phase-in</li>
-                <li>The strategic tension: deploy surplus capital, or return it</li>
-              </ul>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:24px;">Source: HSBC Annual Report and Accounts 2025 (HKMA). Independent analysis &mdash; not investment advice.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== MORGAN STANLEY ===== -->
-        <div class="bank-slides" id="bankslides-ms" style="display:none">
-          <div class="slide-content active">
-            <div class="slide-tag">Morgan Stanley Bank Asia &middot; FY2025 &middot; Slide 1 of 6</div>
-            <div class="slide-title">MSBAL &mdash; <span class="g">FY2025 Snapshot</span></div>
-            <div class="slide-body">
-              <div class="slide-twocol">
-                <div>
-                  <div class="slide-col-label">Balance Sheet</div>
-                  <ul class="slide-list">
-                    <li><strong>Total Assets:</strong> $9.4bn (+10.5% YoY)</li>
-                    <li><strong>Loans:</strong> $5.8bn (+27% YoY)</li>
-                    <li><strong>Deposits:</strong> $6.9bn (+12.6% YoY)</li>
-                  </ul>
-                </div>
-                <div>
-                  <div class="slide-col-label">Ratios</div>
-                  <ul class="slide-list">
-                    <li><strong>CET1:</strong> 44% (~$1.2bn excess)</li>
-                    <li><strong>LMR:</strong> 61% (was 77%, min 25%)</li>
-                    <li><strong>CFR:</strong> 135% (was 255%, min 75%)</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">Morgan Stanley Bank Asia &middot; Liquidity &middot; Slide 2 of 6</div>
-            <div class="slide-title">Growth <span class="g">Compressing Liquidity</span></div>
-            <div class="slide-body">
-              <p>Loans grew a striking <strong>+27%</strong> in one year. The liquidity ratios show the cost: LMR halved from 77% to 61%, and CFR collapsed from 255% to 135%.</p>
-              <div class="slide-callout">Both ratios remain comfortably above minimums (25% and 75%), but the trajectory is steep. Rapid asset growth is consuming the liquidity buffer that was previously very large.</div>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">Morgan Stanley Bank Asia &middot; Funding &middot; Slide 3 of 6</div>
-            <div class="slide-title">New <span class="g">Intercompany Funding</span></div>
-            <div class="slide-body">
-              <p>A new <strong>$0.85bn intercompany deposit</strong> with maturity beyond 12 months appeared &mdash; "deposits to other MS Group undertakings."</p>
-              <p>The likely driver: shoring up the <strong>CFR</strong> (Core Funding Ratio) as loan growth consumes stable funding. Long-dated intercompany funding is a classic lever to defend a structural funding ratio.</p>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">Morgan Stanley Bank Asia &middot; Capital &middot; Slide 4 of 6</div>
-            <div class="slide-title">A <span class="g">44% CET1 Ratio</span></div>
-            <div class="slide-body">
-              <p>CET1 stands at <strong>44%</strong> &mdash; roughly <strong>$1.2bn of excess capital</strong> &mdash; with no dividends paid.</p>
-              <div class="slide-callout">For a subsidiary growing loans at 27%, holding capital is partly prudent (supporting growth) and partly a capital optimisation opportunity. The trade-off between retained flexibility and upstreamed return is the open question.</div>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">Morgan Stanley Bank Asia &middot; IRRBB &middot; Slide 5 of 6</div>
-            <div class="slide-title">UHNW <span class="g">Deposit Behaviour</span></div>
-            <div class="slide-body">
-              <p>The bank holds roughly <strong>$6bn of UHNW deposits</strong>, of which ~$2.8bn (45%) are CASA &mdash; current and savings accounts.</p>
-              <p>If NMD models follow the HKMA IR-1 prescribed treatment with no behavioural deviation, CASA may default to overnight. For sticky UHNW relationships, that could be <strong>too conservative</strong> &mdash; understating the true behavioural duration and the EVS position.</p>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">Morgan Stanley Bank Asia &middot; Summary &middot; Slide 6 of 6</div>
-            <div class="slide-title">Key <span class="g">Takeaways</span></div>
-            <div class="slide-body">
-              <ul class="slide-list">
-                <li>Aggressive loan growth (+27%) compressing liquidity ratios</li>
-                <li>New long-dated intercompany funding defending CFR</li>
-                <li>44% CET1 &mdash; large excess, no distribution</li>
-                <li>UHNW CASA may justify behavioural NMD modelling beyond prescribed</li>
-              </ul>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:24px;">Source: MSBAL Annual Report 2025 (HKMA). Independent analysis &mdash; not investment advice.</div>
-            </div>
-          </div>
-        </div>
-
-        <!-- ===== JP MORGAN ===== -->
-        <div class="bank-slides" id="bankslides-jpm" style="display:none">
-          <div class="slide-content active">
-            <div class="slide-tag">J.P. Morgan Private Bank HK &middot; FY2025 &middot; Slide 1 of 5</div>
-            <div class="slide-title">JPM Private Bank &mdash; <span class="g">FY2025 Snapshot</span></div>
-            <div class="slide-body">
-              <div class="slide-twocol">
-                <div>
-                  <div class="slide-col-label">HK Branch (HKMA)</div>
-                  <ul class="slide-list">
-                    <li><strong>Operating Income:</strong> HK$13.5bn (+6.3%)</li>
-                    <li><strong>Profit Before Tax:</strong> HK$3.9bn (+4.6%)</li>
-                    <li><strong>Total Assets:</strong> HK$171.6bn</li>
-                  </ul>
-                </div>
-                <div>
-                  <div class="slide-col-label">Revenue Mix</div>
-                  <ul class="slide-list">
-                    <li><strong>Net Fees &amp; Commission:</strong> HK$11.4bn (+17%)</li>
-                    <li><strong>Interest Income:</strong> fell HK$1.2bn (&minus;21%)</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">J.P. Morgan Private Bank HK &middot; Earnings &middot; Slide 2 of 5</div>
-            <div class="slide-title">A <span class="g">Fee-Driven</span> Engine</div>
-            <div class="slide-body">
-              <p>The revenue story is a clear rotation: interest income fell HK$1.2bn (&minus;21%) as rates moved, while fees rose HK$1.7bn (+17%).</p>
-              <div class="slide-callout">Unlike a traditional balance sheet bank, the private bank's P&amp;L is driven by AUM-linked fees, not net interest margin. The growth engine is assets under management and net new money &mdash; not the loan book.</div>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">J.P. Morgan Private Bank HK &middot; Global Context &middot; Slide 3 of 5</div>
-            <div class="slide-title">The <span class="g">AWM Division</span></div>
-            <div class="slide-body">
-              <p>The HK branch sits within JPM's global Asset &amp; Wealth Management division (FY2025):</p>
-              <ul class="slide-list">
-                <li><strong>Revenue:</strong> USD $24bn</li>
-                <li><strong>AUM:</strong> USD $4.8tn (+18% YoY)</li>
-                <li><strong>ROE:</strong> 40%</li>
-                <li>Ranked <strong>#1 Private Bank globally</strong></li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">J.P. Morgan Private Bank HK &middot; Treasury Lens &middot; Slide 4 of 5</div>
-            <div class="slide-title">What an <span class="g">FP&amp;A Desk</span> Tracks</div>
-            <div class="slide-body">
-              <p>For a fee-driven private bank, the treasury and FP&amp;A focus shifts away from NIM toward:</p>
-              <ul class="slide-list">
-                <li><strong>AUM-linked revenue</strong> &mdash; the primary income driver</li>
-                <li><strong>Net new money</strong> &mdash; the leading indicator of future fees</li>
-                <li>Deposit behaviour &mdash; UHNW client balances as cheap funding</li>
-              </ul>
-            </div>
-          </div>
-
-          <div class="slide-content">
-            <div class="slide-tag">J.P. Morgan Private Bank HK &middot; Summary &middot; Slide 5 of 5</div>
-            <div class="slide-title">Key <span class="g">Takeaways</span></div>
-            <div class="slide-body">
-              <ul class="slide-list">
-                <li>Fee income (+17%) now the dominant P&amp;L driver, not NII</li>
-                <li>Interest income fell 21% as the rate cycle turned</li>
-                <li>Backed by a global AWM franchise &mdash; $4.8tn AUM, 40% ROE</li>
-                <li>The metric that matters: AUM growth and net new money</li>
-              </ul>
-              <div style="font-size:11px;color:var(--text-muted);margin-top:24px;">Source: JPM HK Branch HKMA Disclosure FY2025 &middot; JPMorgan Chase 4Q25 Earnings &middot; AWM Letter 2025. Independent analysis &mdash; not investment advice.</div>
-            </div>
-          </div>
-        </div>
-
-        
-        <!-- BOCHK slides -->
-        <div class="bank-slides" id="bankslides-bochk" style="display:none">
-          <div class="slide-content active">
-            <div class="slide-tag">Bank of China (HK) &middot; FY2025 &middot; Slide 1 of 4</div>
-            <div class="slide-title">BOCHK &mdash; <span class="g">FY2025 Snapshot</span></div>
-            <div class="slide-body">
-              <div class="slide-twocol">
-                <div>
-                  <div class="slide-col-label">Balance Sheet</div>
-                  <ul class="slide-list">
-                    <li><strong>Total Assets:</strong> $547.2bn (HK$4,257bn, +6.1%)</li>
-                    <li><strong>Customer Deposits:</strong> $378.7bn (+8.2%)</li>
-                    <li><strong>Loans &amp; Advances:</strong> $219.5bn (+2.3%)</li>
-                    <li><strong>HQLA:</strong> $142.3bn (+15.2%)</li>
-                  </ul>
-                </div>
-                <div>
-                  <div class="slide-col-label">Ratios</div>
-                  <ul class="slide-list">
-                    <li><strong>CET1 Ratio:</strong> 24.01% (was 20.02%)</li>
-                    <li><strong>LCR (Q4 avg):</strong> 184.4%</li>
-                    <li><strong>NSFR (Q4):</strong> 142.3%</li>
-                    <li><strong>Total RWA:</strong> $158.3bn</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="slide-content"><div class="slide-tag">BOCHK &middot; Slide 2 of 4</div><div class="slide-title">Capital &amp; <span class="g">RWA Profile</span></div><div class="slide-body"><p>CET1 jumped to 24.01% from 20.02% — the largest single-year increase in the peer group, driven primarily by the Basel III final reform package (effective 1 Jan 2025) which substantially reduced RWAs. Tier 1 = Total capital (no AT1/T2 instruments).</p><div class="slide-callout">RWA declined materially under the new framework — a significant capital management tailwind for BOCHK given its large credit portfolio.</div></div></div>
-          <div class="slide-content"><div class="slide-tag">BOCHK &middot; Slide 3 of 4</div><div class="slide-title">Liquidity &amp; <span class="g">Funding</span></div><div class="slide-body"><p>LCR averaged 184.4% in Q4 2025, well above the 100% minimum. NSFR at 142.3%. HQLA grew 15.2% to HK$1,107bn — the liquidity cushion is expanding as deposits grow faster than loans (A/D ratio falling).</p><div class="slide-callout">Deposit growth +8.2% vs loan growth +2.3% — the same deployment gap dynamic seen at HSBC, just at a different scale.</div></div></div>
-          <div class="slide-content"><div class="slide-tag">BOCHK &middot; Slide 4 of 4</div><div class="slide-title">Key <span class="g">Takeaways</span></div><div class="slide-body"><ul class="slide-list"><li>CET1 24% — materially above peers, boosted by Basel III RWA reduction</li><li>Deposit growth outpacing loans — widening sub-deployment gap</li><li>HQLA growing — liquidity buffer expanding</li><li>No AT1 or Tier 2 instruments — pure equity capital base</li></ul><div style="font-size:11px;color:var(--text-muted);margin-top:24px;">Source: BOCHK Annual Report 2025. Independent analysis — not investment advice.</div></div></div>
-        </div>
-
-        <!-- Hang Seng slides -->
-        <div class="bank-slides" id="bankslides-hangseng" style="display:none">
-          <div class="slide-content active">
-            <div class="slide-tag">Hang Seng Bank &middot; FY2025 &middot; Slide 1 of 4</div>
-            <div class="slide-title">Hang Seng &mdash; <span class="g">FY2025 Snapshot</span></div>
-            <div class="slide-body">
-              <div class="slide-twocol">
-                <div>
-                  <div class="slide-col-label">Balance Sheet</div>
-                  <ul class="slide-list">
-                    <li><strong>Total Assets:</strong> $233.8bn (HK$1,819bn, +1.3%)</li>
-                    <li><strong>Customer Deposits:</strong> $165.0bn (+1%)</li>
-                    <li><strong>Loans &amp; Advances:</strong> $101.2bn (net)</li>
-                    <li><strong>HQLA:</strong> $62.5bn (avg Q4)</li>
-                  </ul>
-                </div>
-                <div>
-                  <div class="slide-col-label">Ratios</div>
-                  <ul class="slide-list">
-                    <li><strong>CET1 Ratio:</strong> 23.3% (was 17.7%)</li>
-                    <li><strong>LCR (Q4 avg):</strong> 306.2%</li>
-                    <li><strong>NSFR (Q4):</strong> 177.8%</li>
-                    <li><strong>Total RWA:</strong> $68.3bn (fell 21.8%)</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="slide-content"><div class="slide-tag">Hang Seng &middot; Slide 2 of 4</div><div class="slide-title">The <span class="g">Basel III Dividend</span></div><div class="slide-body"><p>Hang Seng's CET1 ratio jumped from 17.7% to 23.3% in a single year — a 5.6pp increase — as RWAs fell 21.8% under the Basel III final reform package. This is the most dramatic peer-group RWA compression in our sample.</p><div class="slide-callout">RWA reduction of ~$19bn on a capital base of $15.9bn is a transformational capital event. The question is how management deploys this newly released capacity.</div></div></div>
-          <div class="slide-content"><div class="slide-tag">Hang Seng &middot; Slide 3 of 4</div><div class="slide-title">Liquidity — <span class="g">Very Conservative</span></div><div class="slide-body"><p>LCR of 306.2% is the highest in the peer group — roughly twice the HSBC level and three times the minimum. HQLA of $62.5bn against a much smaller balance sheet signals an exceptionally defensive liquidity posture.</p><div class="slide-callout">An LCR above 300% typically implies significant sub-deployment of liquid assets into lower-yielding HQLA rather than higher-yielding loans — a drag on NIM.</div></div></div>
-          <div class="slide-content"><div class="slide-tag">Hang Seng &middot; Slide 4 of 4</div><div class="slide-title">Key <span class="g">Takeaways</span></div><div class="slide-body"><ul class="slide-list"><li>CET1 23.3% — largest single-year jump in the peer group</li><li>RWA fell 21.8% — Basel III reform package the driver</li><li>LCR 306% — highest in the peer group, very conservative liquidity posture</li><li>Loan growth modest — deployment gap widening</li></ul><div style="font-size:11px;color:var(--text-muted);margin-top:24px;">Source: Hang Seng Bank Annual Report 2025. Independent analysis — not investment advice.</div></div></div>
-        </div>
-
-        <!-- BofA HK slides -->
-        <div class="bank-slides" id="bankslides-bofa" style="display:none">
-          <div class="slide-content active">
-            <div class="slide-tag">Bank of America HK Branch &middot; FY2025 &middot; Slide 1 of 4</div>
-            <div class="slide-title">BofA HK &mdash; <span class="g">FY2025 Snapshot</span></div>
-            <div class="slide-body">
-              <div class="slide-twocol">
-                <div>
-                  <div class="slide-col-label">Balance Sheet</div>
-                  <ul class="slide-list">
-                    <li><strong>Total Assets:</strong> $11.7bn (HK$91.0bn)</li>
-                    <li><strong>Customer Deposits:</strong> $6.8bn</li>
-                    <li><strong>Interco Funding:</strong> $4.6bn (39% of assets)</li>
-                    <li><strong>Loans:</strong> $2.9bn</li>
-                  </ul>
-                </div>
-                <div>
-                  <div class="slide-col-label">Liquidity (Branch)</div>
-                  <ul class="slide-list">
-                    <li><strong>LMR:</strong> 64.3% (was 58.7%)</li>
-                    <li><strong>CFR:</strong> 428.9% (was 347.7%)</li>
-                    <li><strong>CET1/RWA:</strong> n/a — branch</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="slide-content"><div class="slide-tag">BofA HK &middot; Slide 2 of 4</div><div class="slide-title">A <span class="g">Heavily Intercompany</span> Balance Sheet</div><div class="slide-body"><p>Intercompany funding ($4.6bn) represents 39% of total assets — an exceptionally high proportion compared to locally incorporated peers. Intercompany lending ($4.5bn) is almost equal, suggesting the branch acts partly as a conduit between the parent and Hong Kong clients.</p><div class="slide-callout">For a branch, this intercompany symmetry is normal — the branch treasury is effectively an extension of the parent's global balance sheet.</div></div></div>
-          <div class="slide-content"><div class="slide-tag">BofA HK &middot; Slide 3 of 4</div><div class="slide-title">CFR <span class="g">Improving Sharply</span></div><div class="slide-body"><p>CFR improved from 347.7% to 428.9% — a significant increase in core funding coverage. LMR moved from 58.7% to 64.3%, remaining comfortable above the 25% minimum. Both ratios confirm a well-funded branch.</p></div></div>
-          <div class="slide-content"><div class="slide-tag">BofA HK &middot; Slide 4 of 4</div><div class="slide-title">Key <span class="g">Takeaways</span></div><div class="slide-body"><ul class="slide-list"><li>Branch entity — no standalone capital ratios</li><li>Heavily intercompany — 39% of assets funded by parent group</li><li>LMR 64%, CFR 429% — well-funded, ratios improving</li><li>Loan book modest ($2.9bn) relative to total assets</li></ul><div style="font-size:11px;color:var(--text-muted);margin-top:24px;">Source: BofA HK Branch Pillar 3 Disclosure FY2025. Independent analysis — not investment advice.</div></div></div>
-        </div>
-
-        <!-- GS Asia Bank slides -->
-        <div class="bank-slides" id="bankslides-gs" style="display:none">
-          <div class="slide-content active">
-            <div class="slide-tag">Goldman Sachs Asia Bank &middot; FY2025 &middot; Slide 1 of 4</div>
-            <div class="slide-title">GS Asia Bank &mdash; <span class="g">FY2025 Snapshot</span></div>
-            <div class="slide-body">
-              <div class="slide-twocol">
-                <div>
-                  <div class="slide-col-label">Balance Sheet</div>
-                  <ul class="slide-list">
-                    <li><strong>Total Assets:</strong> $184m (HK$1.4bn)</li>
-                    <li><strong>Deposits:</strong> $1m (one affiliated client)</li>
-                    <li><strong>No customer loan book</strong></li>
-                    <li><strong>CET1 Capital:</strong> $131.8m</li>
-                  </ul>
-                </div>
-                <div>
-                  <div class="slide-col-label">Ratios</div>
-                  <ul class="slide-list">
-                    <li><strong>CET1 Ratio:</strong> 282.2%</li>
-                    <li><strong>Total RWA:</strong> $46.7m</li>
-                    <li><strong>LMR:</strong> 160%</li>
-                    <li><strong>EVE +200bp:</strong> +$63k</li>
-                  </ul>
-                </div>
-              </div>
-            </div>
-          </div>
-          <div class="slide-content"><div class="slide-tag">GS Asia Bank &middot; Slide 2 of 4</div><div class="slide-title">A <span class="g">Different Business Model</span></div><div class="slide-body"><p>Goldman Sachs Asia Bank is a Category 2 restricted licence bank — fundamentally different from the other institutions in this Observatory. It has no conventional customer loan book and holds only a single affiliated deposit. Its balance sheet is primarily derivatives and treasury positions with affiliated GS entities.</p><div class="slide-callout">Comparing a CET1 ratio of 282% directly against HSBC's 19% or BOCHK's 24% is misleading — the metric means something entirely different when RWA is $47m versus $2,958bn.</div></div></div>
-          <div class="slide-content"><div class="slide-tag">GS Asia Bank &middot; Slide 3 of 4</div><div class="slide-title">IRRBB — <span class="g">EVE Positive</span></div><div class="slide-body"><p>EVE sensitivity to a +200bp parallel shock is +$63k — a negligible but positive number. This is unusual: most banks show a negative ΔEVE under a rate-up shock (fixed-rate assets fall in value faster than liabilities). GS Asia Bank's near-zero result reflects minimal duration mismatch on a small, derivatives-focused balance sheet.</p></div></div>
-          <div class="slide-content"><div class="slide-tag">GS Asia Bank &middot; Slide 4 of 4</div><div class="slide-title">Key <span class="g">Takeaways</span></div><div class="slide-body"><ul class="slide-list"><li>Category 2 restricted licence bank — no conventional banking book</li><li>CET1 282% — extreme ratio due to minimal RWA, not a comparable capital figure</li><li>LMR 160% — well above minimum, reflects treasury/derivatives focus</li><li>EVE +200bp: +$63k — essentially zero, confirming near-zero duration risk</li></ul><div style="font-size:11px;color:var(--text-muted);margin-top:24px;">Source: GS Asia Bank Unaudited Disclosure Statement FY2025. Independent analysis — not investment advice.</div></div></div>
-        </div>
-
-<!-- Controls -->
-        <div class="slide-controls">
-          <button class="slide-nav-btn" id="obs-prev" onclick="changeObsSlide(-1)" disabled>&larr; Prev</button>
-          <div style="display:flex;align-items:center;gap:20px;">
-            <div class="slide-dots" id="obs-dots"></div>
-            <div class="slide-counter" id="obs-counter">1 / 6</div>
-          </div>
-          <button class="slide-nav-btn primary" id="obs-next" onclick="changeObsSlide(1)">Next &rarr;</button>
-        </div>
-
-      </div>
-    </div>
-    </div><!-- end obs-region-hk -->
-
-    <!-- INTERNATIONAL REGION -->
-    <div class="obs-region" id="obs-region-intl">
-
-
-            <!-- INTL COMPARISON TABLE -->
-      <div style="padding: 40px 0 0;">
-        <div class="obs-fx-bar">
-          <div class="obs-fx-label">FY2025 Balance Sheet Comparison &mdash; International (USD)</div>
-        </div>
-        <div class="obs-compare2">
-          <table>
-            <thead>
-              <tr><th>Metric</th><th>JPMorgan Chase</th><th>Bank of America</th></tr>
-            </thead>
-            <tbody>
-              <tr class="row-group-header"><td colspan="3">Balance Sheet</td></tr>
-              <tr>
-                <td>Total Assets</td>
-                <td>~$4.0tn</td>
-                <td>~$3.3tn</td>
-              </tr>
-              <tr>
-                <td>Customer Deposits</td>
-                <td><span class="pending">Pending report</span></td>
-                <td><span class="pending">Pending report</span></td>
-              </tr>
-              <tr>
-                <td>Intercompany Funding</td>
-                <td><span class="na">n/a — group</span></td>
-                <td><span class="na">n/a — group</span></td>
-              </tr>
-              <tr>
-                <td>Loans & Advances</td>
-                <td><span class="pending">Pending report</span></td>
-                <td><span class="pending">Pending report</span></td>
-              </tr>
-              <tr>
-                <td>HQLA / Liquid Assets</td>
-                <td><span class="pending">Pending report</span></td>
-                <td><span class="pending">Pending report</span></td>
-              </tr>
-              <tr>
-                <td>Intercompany Lending</td>
-                <td><span class="na">n/a — group</span></td>
-                <td><span class="na">n/a — group</span></td>
-              </tr>
-              <tr class="row-group-header"><td colspan="3">Liquidity Ratios</td></tr>
-              <tr>
-                <td>LCR</td>
-                <td><span class="pending">Pending report</span></td>
-                <td><span class="pending">Pending report</span></td>
-              </tr>
-              <tr>
-                <td>LMR (HKMA)</td>
-                <td><span class="na">n/a — US</span></td>
-                <td><span class="na">n/a — US</span></td>
-              </tr>
-              <tr>
-                <td>NSFR</td>
-                <td><span class="pending">Pending report</span></td>
-                <td><span class="pending">Pending report</span></td>
-              </tr>
-              <tr>
-                <td>CFR (HKMA)</td>
-                <td><span class="na">n/a — US</span></td>
-                <td><span class="na">n/a — US</span></td>
-              </tr>
-              <tr class="row-group-header"><td colspan="3">Capital</td></tr>
-              <tr>
-                <td>CET1 Capital</td>
-                <td><span class="pending">Pending report</span></td>
-                <td><span class="pending">Pending report</span></td>
-              </tr>
-              <tr>
-                <td>Total RWA</td>
-                <td><span class="pending">Pending report</span></td>
-                <td><span class="pending">Pending report</span></td>
-              </tr>
-              <tr>
-                <td>CET1 Ratio</td>
-                <td>~15%</td>
-                <td>~11.9%</td>
-              </tr>
-              <tr class="row-group-header"><td colspan="3">Interest Rate Risk</td></tr>
-              <tr>
-                <td>IRE / EVE (Δ200bp)</td>
-                <td><span class="pending">Pending report</span></td>
-                <td><span class="pending">Pending report</span></td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-        <div class="obs-footnote">
-          Group-level figures from public FY2025 reporting (10-K / annual report). Indicative, finalised as full analyses are published.
-          US banks report under the US Basel framework — LMR and CFR (HKMA-specific ratios) are not applicable. All figures in USD. Independent analysis — not investment advice.
-        </div>
-      </div>
-
-      <!-- Bank selector -->
-      <div class="course-grid" style="grid-template-columns: repeat(3, 1fr);">
-        <div class="course-card active" id="bank-card-jpmc" onclick="selectBankIntl('jpmc')">
-          <div class="course-num">FY2025</div>
-          <div class="bank-mono">JPM</div>
-          <div class="course-name">JPMorgan<br>Chase &amp; Co.</div>
-          <div class="course-meta">Scale, the AWM franchise, and a fortress balance sheet.</div>
-          <div class="course-slides-count">In development</div>
-        </div>
-        <div class="course-card" id="bank-card-bofa" onclick="selectBankIntl('bofa')">
-          <div class="course-num">FY2025</div>
-          <div class="bank-mono">BAC</div>
-          <div class="course-name">Bank of<br>America</div>
-          <div class="course-meta">Deposit franchise strength and balance sheet rate sensitivity.</div>
-          <div class="course-slides-count">In development</div>
-        </div>
-        <div class="course-card" id="bank-card-intlsoon" onclick="return false;" style="cursor:default;opacity:0.55;">
-          <div class="course-num">Coming Soon</div>
-          <div class="bank-mono" style="opacity:0.5;">+</div>
-          <div class="course-name">More Global Banks</div>
-          <div class="course-meta">Citi, Morgan Stanley (group), and an ICBC / CCB deep-dive to follow.</div>
-          <div class="course-slides-count" style="color:var(--text-muted);">In Preparation</div>
-        </div>
-      </div>
-
-      <!-- Slideshow -->
-      <div class="slideshow">
-        <div class="slide-frame">
-          <div class="slide-progress"><div class="slide-progress-fill" id="intl-progress-fill" style="width:25%"></div></div>
-
-          <!-- JPMorgan Chase slides -->
-          <div class="bank-slides" id="intlslides-jpmc">
-            <div class="slide-content active">
-              <div class="slide-tag">JPMorgan Chase &middot; FY2025 &middot; Slide 1 of 4</div>
-              <div class="slide-title">JPMorgan Chase &mdash; <span class="g">Overview</span></div>
-              <div class="slide-body"><p>The largest U.S. bank by assets, spanning consumer banking, corporate &amp; investment banking, commercial banking, and asset &amp; wealth management.</p><div class="slide-callout">Full analysis in development &mdash; deposit and loan trends, CET1 trajectory, and the output-floor impact on RWAs.</div></div>
-            </div>
-            <div class="slide-content"><div class="slide-tag">JPMorgan Chase &middot; Slide 2 of 4</div><div class="slide-title">Capital &amp; RWAs</div><div class="slide-body"><div class="slide-callout">Content in development.</div></div></div>
-            <div class="slide-content"><div class="slide-tag">JPMorgan Chase &middot; Slide 3 of 4</div><div class="slide-title">Liquidity &amp; Funding</div><div class="slide-body"><div class="slide-callout">Content in development.</div></div></div>
-            <div class="slide-content"><div class="slide-tag">JPMorgan Chase &middot; Slide 4 of 4</div><div class="slide-title">Key Takeaways</div><div class="slide-body"><div class="slide-callout">Content in development.</div></div></div>
-          </div>
-
-          <!-- Bank of America slides -->
-          <div class="bank-slides" id="intlslides-bofa" style="display:none">
-            <div class="slide-content active">
-              <div class="slide-tag">Bank of America &middot; FY2025 &middot; Slide 1 of 4</div>
-              <div class="slide-title">Bank of America &mdash; <span class="g">Overview</span></div>
-              <div class="slide-body"><p>One of the largest U.S. banks, with a vast retail deposit franchise that drives its net interest income and rate sensitivity profile.</p><div class="slide-callout">Full analysis in development &mdash; with a focus on deposit behaviour, the securities book, and AOCI / rate sensitivity.</div></div>
-            </div>
-            <div class="slide-content"><div class="slide-tag">Bank of America &middot; Slide 2 of 4</div><div class="slide-title">Deposit Franchise &amp; NII</div><div class="slide-body"><div class="slide-callout">Content in development.</div></div></div>
-            <div class="slide-content"><div class="slide-tag">Bank of America &middot; Slide 3 of 4</div><div class="slide-title">Securities Book &amp; AOCI</div><div class="slide-body"><div class="slide-callout">Content in development.</div></div></div>
-            <div class="slide-content"><div class="slide-tag">Bank of America &middot; Slide 4 of 4</div><div class="slide-title">Key Takeaways</div><div class="slide-body"><div class="slide-callout">Content in development.</div></div></div>
-          </div>
-
-          <!-- Controls -->
-          <div class="slide-controls">
-            <button class="slide-nav-btn" id="intl-prev" onclick="changeIntlSlide(-1)" disabled>&larr; Prev</button>
-            <div style="display:flex;align-items:center;gap:20px;">
-              <div class="slide-dots" id="intl-dots"></div>
-              <div class="slide-counter" id="intl-counter">1 / 4</div>
-            </div>
-            <button class="slide-nav-btn primary" id="intl-next" onclick="changeIntlSlide(1)">Next &rarr;</button>
-          </div>
-
-        </div>
-      </div>
-    </div><!-- end obs-region-intl -->
-
-  </div>
-</div>
-
-<!-- TRAINING PAGE -->
+<div id="page-observatory" style="display:none"><main class="construction-page"><div class="construction-art" aria-hidden="true"><i></i><i></i><i></i></div><div class="kicker">The Observatory / In development</div><h1>Balance sheets.<br><em>A clearer perspective.</em></h1><p>We're building a reference for bank disclosures, balance-sheet comparisons, and independent Treasury analysis. The Observatory is under construction while we prepare the data and methodology.</p><div class="construction-topics"><span>Public disclosures</span><span>Capital &amp; liquidity</span><span>Bank comparisons</span></div><div class="hero-actions"><button class="btn-primary" onclick="openSubModal()">Get updates</button><a class="btn-secondary" href="#training">Explore training &rarr;</a></div></main></div>
 <div id="page-training" style="display:none">
   <div class="training-page">
     <div class="training-hero">
       <div class="training-hero-eyebrow">almcompass.com / Training</div>
       <div class="training-hero-title">ALM <span class="g">Training.</span></div>
       <div class="training-hero-desc">A practitioner knowledge base, taught course by course &mdash; from how a bank&rsquo;s businesses actually make money to the core ALM risk pillars. Each course covers what matters, where to find the rules, worked calculations, and the practical levers.</div>
+      <a href="#glossary" class="glossary-jump" onclick="document.getElementById('glossary').scrollIntoView({behavior:'smooth'});return false;">Jump to ALM Glossary <span class="arrow">&darr;</span></a>
     </div>
 
     <!-- ALM overview -->
@@ -2814,12 +2183,12 @@
       </p>
     </div>
 
-    <div class="training-courses-label">Choose a course</div>
+    <div class="training-courses-label">Choose a course <span class="courses-hint">&mdash; new to ALM? Start with 01 and work through in order.</span></div>
 
     <!-- Course selector -->
     <div class="course-grid">
       <div class="course-card active" id="course-card-business" onclick="selectCourse('business')">
-        <div class="course-num">01</div>
+        <div class="course-num">01 <span class="start-here-badge">Start here</span></div>
         <div class="course-icon-bar"></div>
         <div class="course-name">Understand the Business</div>
         <div class="course-meta">Retail, corporate, private, investment banking, markets, and how each makes money.</div>
@@ -2837,14 +2206,14 @@
         <div class="course-icon-bar"></div>
         <div class="course-name">Capital</div>
         <div class="course-meta">CET1, RWA mechanics, the output floor, and capital optimisation levers.</div>
-        <div class="course-slides-count">8 Slides &middot; ~10 min</div>
+        <div class="course-slides-count">In development &middot; course outline</div>
       </div>
       <div class="course-card" id="course-card-irrbb" onclick="selectCourse('irrbb')">
         <div class="course-num">04</div>
         <div class="course-icon-bar"></div>
         <div class="course-name">IRRBB</div>
-        <div class="course-meta">EVE, NII, the EVS outlier test, and hedging levers for rate risk.</div>
-        <div class="course-slides-count">8 Slides &middot; ~10 min</div>
+        <div class="course-meta">Duration, deposit betas, NMD modelling, the outlier test, and the hedging toolkit.</div>
+        <div class="course-slides-count">16 Slides &middot; ~18 min</div>
       </div>
       <div class="course-card" id="course-card-ftp" onclick="selectCourse('ftp')">
         <div class="course-num">05</div>
@@ -3397,19 +2766,244 @@
         </div>
 
         <!-- ===== IRRBB SLIDES (stub structure) ===== -->
+        <!-- ===== IRRBB SLIDES ===== -->
         <div class="course-slides" id="slides-irrbb" style="display:none">
+
           <div class="slide-content active">
-            <div class="slide-tag">IRRBB &middot; Slide 1 of 8</div>
-            <div class="slide-title">Why <span class="g">IRRBB</span> Matters</div>
-            <div class="slide-body"><p>Interest Rate Risk in the Banking Book measures how rate movements affect both economic value (EVE) and earnings (NII). This training covers the EVS outlier test and hedging levers.</p><div class="slide-callout">Content in development &mdash; full slides coming soon.</div></div>
+            <div class="slide-tag">IRRBB &middot; Foundations &middot; Slide 1 of 16</div>
+            <div class="slide-title">What is <span class="g">IRRBB?</span></div>
+            <div class="slide-body">
+              <p>Interest Rate Risk in the Banking Book is the current or prospective risk to a bank&rsquo;s <strong>capital</strong> and <strong>earnings</strong> from adverse movements in interest rates affecting its banking book positions.</p>
+              <p>It is inherent to the traditional banking model of <strong>maturity transformation</strong>: banks fund long-term assets (mortgages, fixed-rate loans) with shorter-term liabilities (deposits). That mismatch is where the margin comes from &mdash; and where the rate risk lives.</p>
+              <div class="slide-callout">Think of a bank as borrowing short and lending long. When rates move, the two sides of that trade reprice at different speeds and by different amounts. IRRBB is the discipline of measuring and steering that gap.</div>
+            </div>
           </div>
-          <div class="slide-content"><div class="slide-tag">IRRBB &middot; Slide 2 of 8</div><div class="slide-title">What the Regulation Requires</div><div class="slide-body"><p>The Basel IRRBB standard (2016) and the supervisory outlier test on EVE under six prescribed rate shocks.</p><div class="slide-callout">Content in development.</div></div></div>
-          <div class="slide-content"><div class="slide-tag">IRRBB &middot; Slide 3 of 8</div><div class="slide-title">Key Metrics &amp; Formulas</div><div class="slide-body"><div class="slide-formula">EVS = |&Delta;EVE| &divide; Tier 1 Capital &le; 15% (outlier threshold)</div><div class="slide-callout">Content in development.</div></div></div>
-          <div class="slide-content"><div class="slide-tag">IRRBB &middot; Slide 4 of 8</div><div class="slide-title">Sources of Information</div><div class="slide-body"><p>BCBS d368, HKMA SPM IR-1, EBA IRRBB Guidelines, PRA Pillar 2 methodology.</p><div class="slide-callout">Content in development.</div></div></div>
-          <div class="slide-content"><div class="slide-tag">IRRBB &middot; Slide 5 of 8</div><div class="slide-title">Worked Example &mdash; EVS</div><div class="slide-body"><p>See the interactive <strong>EVS Calculator</strong> tool for a live worked example.</p><div class="slide-callout">Worked slide in development.</div></div></div>
-          <div class="slide-content"><div class="slide-tag">IRRBB &middot; Slide 6 of 8</div><div class="slide-title">Levers to Manage EVE</div><div class="slide-body"><p>Duration matching, receive-fixed swaps, repricing the asset book, NMD behavioural assumptions.</p><div class="slide-callout">Content in development.</div></div></div>
-          <div class="slide-content"><div class="slide-tag">IRRBB &middot; Slide 7 of 8</div><div class="slide-title">Levers to Manage NII</div><div class="slide-body"><div class="slide-callout">Content in development.</div></div></div>
-          <div class="slide-content"><div class="slide-tag">IRRBB &middot; Slide 8 of 8</div><div class="slide-title">Key Takeaways</div><div class="slide-body"><div class="slide-callout">Content in development.</div></div></div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; Foundations &middot; Slide 2 of 16</div>
+            <div class="slide-title">Why It Can Stay <span class="g">Hidden</span></div>
+            <div class="slide-body">
+              <p>Unlike the trading book, which is marked to market daily, the banking book is largely held at <strong>amortised cost</strong>. A rate shock does not immediately appear as an accounting loss &mdash; but it silently erodes future profitability and the underlying <strong>economic value</strong> of the institution.</p>
+              <p>That invisibility is exactly what makes IRRBB dangerous: a balance sheet can look healthy on the income statement while its economic value has already been damaged.</p>
+              <div class="slide-callout">The 2023 failure of Silicon Valley Bank was the textbook case: long-duration bonds bought at low rates lost value as rates rose. The losses sat unrecognised at amortised cost &mdash; until deposit outflows forced the bank to sell, crystallise them, and collapse. IRRBB and liquidity risk arrived together.</div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; The Two Lenses &middot; Slide 3 of 16</div>
+            <div class="slide-title">Two Lenses: <span class="g">NII and EVE</span></div>
+            <div class="slide-body">
+              <p>Regulators and banks monitor IRRBB through two complementary perspectives &mdash; one watches the income statement, the other watches value:</p>
+              <div class="slide-twocol">
+                <div>
+                  <div class="slide-col-label">NII &mdash; the earnings lens</div>
+                  <ul class="slide-list">
+                    <li>How rate changes affect future profitability</li>
+                    <li>Short-to-medium horizon (1&ndash;5 years)</li>
+                    <li>Assumes a constant balance sheet</li>
+                    <li>What the CFO and analysts feel next year</li>
+                  </ul>
+                </div>
+                <div>
+                  <div class="slide-col-label">EVE &mdash; the value lens</div>
+                  <ul class="slide-list">
+                    <li>Change in the NPV of all banking book cash flows</li>
+                    <li>Long-term, full-life perspective</li>
+                    <li>Assumes positions run off, not replaced</li>
+                    <li>What the balance sheet is truly worth</li>
+                  </ul>
+                </div>
+              </div>
+              <div class="slide-callout">The two lenses can disagree. A move that stabilises next year&rsquo;s NII can worsen long-term EVE, and vice versa. Managing IRRBB means managing both at once &mdash; not optimising one and ignoring the other.</div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; The Two Lenses &middot; Slide 4 of 16</div>
+            <div class="slide-title">The Earnings Lens: <span class="g">NII</span></div>
+            <div class="slide-body">
+              <p><strong>Net Interest Income</strong> sensitivity asks: if rates shift today, what happens to the interest we earn minus the interest we pay over the next one to five years?</p>
+              <p>It is usually computed on a <strong>constant balance sheet</strong>: maturing items are assumed to be replaced with similar instruments at the new market rates. The measure captures the volatility of the bank&rsquo;s recurring income &mdash; the number shareholders and analysts watch quarter to quarter.</p>
+              <div class="slide-formula">
+                &Delta;NII = NII under shocked rates &minus; NII under base rates<br>(over a 12-month to 5-year horizon)
+                <div class="note">A bank whose liabilities reprice faster than its assets sees NII fall when rates rise &mdash; funding costs jump before asset yields catch up.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; The Two Lenses &middot; Slide 5 of 16</div>
+            <div class="slide-title">The Value Lens: <span class="g">EVE</span></div>
+            <div class="slide-body">
+              <p><strong>Economic Value of Equity</strong> (its sensitivity is often called <strong>EVS</strong> &mdash; Economic Value Sensitivity) treats the bank&rsquo;s equity as the present value of its assets minus the present value of its liabilities.</p>
+              <p>When rates move, both sides revalue. If assets are longer-duration than liabilities, a rate rise cuts asset values more than liability values &mdash; and the difference comes straight out of economic equity.</p>
+              <div class="slide-formula">
+                EVE = PV(banking book assets) &minus; PV(banking book liabilities)<br>
+                &Delta;EVE = EVE<sub>shocked</sub> &minus; EVE<sub>base</sub>
+                <div class="note">Computed under a run-off assumption: existing positions amortise and are not replaced. EVE is a snapshot of value, not a forecast of income.</div>
+              </div>
+              <div class="slide-callout">EVE is what SVB&rsquo;s accounts didn&rsquo;t show but reality enforced. Amortised cost can defer recognition; it cannot defer economics.</div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; Computing EVE &middot; Slide 6 of 16</div>
+            <div class="slide-title">Computing EVE: <span class="g">Five Stages</span></div>
+            <div class="slide-body">
+              <p>The standardised EVE computation runs through five stages:</p>
+              <ul class="slide-list">
+                <li><strong>1. Categorise</strong> &mdash; positions are sorted as amenable, less amenable, or not amenable to standardisation, based on their optionality</li>
+                <li><strong>2. Slot cash flows</strong> &mdash; notional repricing cash flows (principal and interest) are projected into <strong>19 predefined time buckets</strong>, from overnight to 20+ years</li>
+                <li><strong>3. Model behavioural options</strong> &mdash; for positions like NMDs and prepayable loans, behavioural models estimate when cash actually moves, not when contracts say it could</li>
+                <li><strong>4. Discount</strong> &mdash; each bucket&rsquo;s cash flows are discounted at a risk-free rate (typically a secured swap curve), under base and shocked scenarios</li>
+                <li><strong>5. Aggregate</strong> &mdash; &Delta;EVE is base EVE minus shocked EVE, plus an add-on for the change in value of automatic interest rate options (AIRO)</li>
+              </ul>
+              <div class="slide-callout">Stages 1&ndash;2 are mechanical. Stage 3 is where the judgement &mdash; and the model risk &mdash; lives. Two banks with identical balance sheets can report very different &Delta;EVE purely from behavioural assumptions.</div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; Computing EVE &middot; Slide 7 of 16</div>
+            <div class="slide-title">Worked Example &mdash; <span class="g">&Delta;EVE</span></div>
+            <div class="slide-body">
+              <p>A simplified bank holds one asset and one liability:</p>
+              <ul class="slide-list">
+                <li><strong>Asset:</strong> $100m fixed-rate loan portfolio, 5-year duration &mdash; PV falls ~5% per +100bp</li>
+                <li><strong>Liability:</strong> $90m deposits, 1-year behavioural duration &mdash; PV falls ~1% per +100bp</li>
+              </ul>
+              <div class="slide-formula">
+                +200bp parallel shock:<br>
+                &Delta;PV assets &asymp; &minus;$100m &times; 5 &times; 2% = &minus;$10.0m<br>
+                &Delta;PV liabilities &asymp; &minus;$90m &times; 1 &times; 2% = &minus;$1.8m (a gain to equity)<br>
+                &Delta;EVE &asymp; &minus;10.0 + 1.8 = <strong>&minus;$8.2m</strong>
+                <div class="note">Against $10m of equity, that is an 82% hit to economic value from a 2% rate move &mdash; the leverage of duration mismatch made visible.</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; Risk Drivers &middot; Slide 8 of 16</div>
+            <div class="slide-title"><span class="g">Duration</span> &mdash; Rate Leverage</div>
+            <div class="slide-body">
+              <p>Duration measures how much an instrument&rsquo;s value changes when rates move &mdash; think of it as <strong>interest rate leverage</strong>. A 5-year-duration bond loses roughly 5% of value per 100bp rise; a 6-month bill barely moves.</p>
+              <p>For the balance sheet as a whole, what matters is the <strong>duration gap</strong>: if asset duration exceeds liability duration, the bank loses economic value when rates rise, and gains when they fall.</p>
+              <div class="slide-callout">Duration is why the same +200bp shock is a rounding error for one bank and an existential event for another. The number itself is neutral &mdash; the mismatch is the risk.</div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; Risk Drivers &middot; Slide 9 of 16</div>
+            <div class="slide-title">Deposit <span class="g">Betas</span></div>
+            <div class="slide-body">
+              <p>A <strong>deposit beta</strong> is the pass-through rate of market rate changes to customer deposit rates. A beta of 0.6 means that when market rates rise 100bp, the bank ends up paying depositors 60bp more.</p>
+              <ul class="slide-list">
+                <li><strong>High beta</strong> &mdash; funding costs chase market rates upward; NII compresses quickly in a hiking cycle</li>
+                <li><strong>Low beta</strong> &mdash; deposit costs lag; the bank captures the widening margin (the classic deposit franchise value)</li>
+              </ul>
+              <div class="slide-callout">Betas are behavioural, not contractual &mdash; they depend on competition, customer mix, and how fast money can move. The 2022&ndash;23 hiking cycle showed betas rising faster than historical models predicted, as digital banking made rate-shopping frictionless.</div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; Risk Drivers &middot; Slide 10 of 16</div>
+            <div class="slide-title">NMDs: Stable, <span class="g">Core, and Non-Core</span></div>
+            <div class="slide-body">
+              <p>Non-Maturing Deposits (current and savings accounts) have no contractual maturity &mdash; so their behaviour must be modelled. The standard decomposition, typically calibrated on up to 10 years of history:</p>
+              <ul class="slide-list">
+                <li><strong>Stable vs non-stable</strong> &mdash; stable balances are unlikely to be withdrawn; non-stable balances are treated as repricing <strong>overnight</strong></li>
+                <li><strong>Core vs non-core</strong> &mdash; within stable balances, core deposits are those unlikely to reprice even when market rates change</li>
+              </ul>
+              <p>Modelling a larger share of deposits as core <strong>lengthens the behavioural duration</strong> of liabilities &mdash; often providing a natural hedge against long-duration fixed-rate assets.</p>
+              <div class="slide-callout">NMD assumptions are the single most consequential judgement in IRRBB. Shift the core share by 10 points and the bank&rsquo;s entire &Delta;EVE profile can change sign. This is why supervisors scrutinise the calibration evidence, not just the output.</div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; Risk Drivers &middot; Slide 11 of 16</div>
+            <div class="slide-title">Options: Prepayment &amp; <span class="g">Early Redemption</span></div>
+            <div class="slide-body">
+              <p>Customers hold embedded options that they exercise in rate-dependent ways:</p>
+              <ul class="slide-list">
+                <li><strong>Loan prepayment</strong> &mdash; when rates fall, borrowers refinance fixed-rate loans early, shortening asset cash flows exactly when the bank wants to keep them</li>
+                <li><strong>Term deposit early redemption</strong> &mdash; when rates rise, depositors break term deposits to chase better rates, shortening liabilities exactly when the bank wants them long</li>
+                <li><strong>Automatic interest rate options (AIRO)</strong> &mdash; caps, floors, and similar contractual features, valued separately and added on to &Delta;EVE</li>
+              </ul>
+              <div class="slide-callout">Behavioural options always move against the bank &mdash; customers exercise them when it helps the customer. That asymmetry is why scenario-dependent assumptions matter: the same portfolio behaves differently in a rates-up world than a rates-down one.</div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; Risk Drivers &middot; Slide 12 of 16</div>
+            <div class="slide-title">Volumes, Levels &amp; <span class="g">Floors</span></div>
+            <div class="slide-body">
+              <p>Two further drivers scale everything else:</p>
+              <ul class="slide-list">
+                <li><strong>Volumes</strong> &mdash; the sheer size of mismatched positions determines the magnitude of &Delta;EVE and &Delta;NII; a small mismatch on a large book can outweigh a large mismatch on a small one</li>
+                <li><strong>The level of rates</strong> &mdash; near zero, floors bind: deposit rates cannot fall much below 0%, so rate cuts compress asset yields without relieving funding costs, squeezing NII asymmetrically</li>
+              </ul>
+              <div class="slide-callout">This is why IRRBB is scenario-based rather than a single number: the same balance sheet has different sensitivities at 0.5% rates than at 5% rates, and in up-shocks versus down-shocks.</div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; The Outlier Test &middot; Slide 13 of 16</div>
+            <div class="slide-title">The Supervisory <span class="g">Outlier Test</span></div>
+            <div class="slide-body">
+              <p>The <strong>Supervisory Outlier Test</strong> (SOT) is the regulator&rsquo;s screening tool for undue IRRBB. The bank computes &Delta;EVE under <strong>six prescribed BCBS scenarios</strong>:</p>
+              <ul class="slide-list">
+                <li>Parallel up &middot; Parallel down</li>
+                <li>Steepener (short down, long up) &middot; Flattener (short up, long down)</li>
+                <li>Short rate up &middot; Short rate down</li>
+              </ul>
+              <div class="slide-formula">
+                EVS ratio = max loss in &Delta;EVE across the six scenarios &divide; Tier 1 Capital<br>
+                Outlier threshold: <strong>15%</strong>
+                <div class="note">Worst case counts &mdash; the test takes the most damaging of the six scenarios, not the average.</div>
+              </div>
+              <div class="slide-callout">Breach the 15% and the bank is flagged as an <strong>outlier</strong>: supervisory review follows, with possible requirements to cut exposure, hold additional capital, or strengthen the risk framework. In Hong Kong the test is implemented through HKMA SPM IR-1.</div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; Managing the Risk &middot; Slide 14 of 16</div>
+            <div class="slide-title">Treasury Levers I: <span class="g">Hedging &amp; FTP</span></div>
+            <div class="slide-body">
+              <ul class="slide-list">
+                <li><strong>Interest rate swaps</strong> &mdash; the workhorse. Pay-fixed swaps shorten asset duration (protecting EVE against rate rises); receive-fixed swaps do the opposite. Treasury uses them to transform fixed cash flows into floating and vice versa, immunising EVE and NII without touching a single client position.</li>
+                <li><strong>FTP as the transmission mechanism</strong> &mdash; funds transfer pricing charges each business the market cost of the rate risk it creates, transferring that risk to a central Treasury book. The business keeps its commercial margin; Treasury manages the aggregated mismatch with the full toolkit.</li>
+              </ul>
+              <div class="slide-callout">Centralisation is the point: a thousand small mismatches across business lines are unmanageable; one netted position at the centre can be hedged with precision. FTP is how the risk travels to where it can be managed.</div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; Managing the Risk &middot; Slide 15 of 16</div>
+            <div class="slide-title">Treasury Levers II: <span class="g">Steering the Sheet</span></div>
+            <div class="slide-body">
+              <ul class="slide-list">
+                <li><strong>Balance steering</strong> &mdash; shaping the mix on both sides: incentivising time deposits (fixed maturity, longer liability duration) over CASA to lock in funding, or shifting new lending toward floating-rate to shorten asset duration</li>
+                <li><strong>Asset actions</strong> &mdash; selling fixed-rate bonds or mortgage portfolios outright to cut duration when hedging capacity or appetite runs short</li>
+                <li><strong>Structural hedging</strong> &mdash; building a replicating portfolio of assets that matches the behavioural profile of equity and core NMDs, converting rate-insensitive funding into a stable earnings stream across the cycle</li>
+              </ul>
+              <div class="slide-callout">The structural hedge is the quiet giant of bank earnings: it smooths NII through the rate cycle by investing &ldquo;free&rdquo; funding (equity and core deposits) along a rolling maturity ladder. When rates fall, the ladder&rsquo;s older high-yield tranches carry income; when rates rise, maturing tranches reinvest higher.</div>
+            </div>
+          </div>
+
+          <div class="slide-content">
+            <div class="slide-tag">IRRBB &middot; Slide 16 of 16</div>
+            <div class="slide-title">Key <span class="g">Takeaways</span></div>
+            <div class="slide-body">
+              <ul class="slide-list">
+                <li><strong>IRRBB is the risk of maturity transformation itself</strong> &mdash; and amortised cost accounting can hide it until it is too late</li>
+                <li><strong>Two lenses, both mandatory:</strong> NII (earnings, 1&ndash;5y, constant balance sheet) and EVE (value, full life, run-off)</li>
+                <li><strong>&Delta;EVE is built in five stages</strong> &mdash; and the behavioural modelling stage (NMDs, betas, prepayments) is where the real judgement sits</li>
+                <li><strong>The outlier test</strong> flags banks whose worst-case &Delta;EVE across six scenarios exceeds 15% of Tier 1</li>
+                <li><strong>Treasury manages the risk</strong> through swaps, FTP centralisation, balance steering, and the structural hedge</li>
+              </ul>
+              <div class="slide-callout">Connect the pillars: the same NMD book drives liquidity runoff assumptions <em>and</em> IRRBB behavioural duration. One balance sheet, one set of customers &mdash; the silo problem again. See the <strong>Liquidity</strong> and <strong>FTP</strong> courses for the other faces of the joint problem.</div>
+            </div>
+          </div>
+
         </div>
 
         <!-- ===== FTP SLIDES (stub structure) ===== -->
@@ -3437,7 +3031,79 @@
         </div>
 
       </div>
+      <div class="slide-helper-hint">Tip: use the &larr; &rarr; arrow keys to move through slides &middot; unfamiliar with a term? See the <a href="#glossary" onclick="document.getElementById('glossary').scrollIntoView({behavior:'smooth'});return false;">ALM Glossary</a> below.</div>
     </div>
+    <!-- GLOSSARY -->
+    <div class="glossary-section" id="glossary">
+      <div class="glossary-eyebrow">Reference</div>
+      <div class="glossary-title">ALM <span class="g">Glossary.</span></div>
+      <div class="glossary-desc">The core vocabulary of asset-liability management, grouped by theme. A quick reference for the acronyms and concepts used throughout the courses.</div>
+      <div class="glossary-search"><label for="glossary-search">Find a term</label><input id="glossary-search" type="search" placeholder="Try LCR, duration, or capital" autocomplete="off" aria-controls="glossary"><p id="glossary-results" role="status" aria-live="polite"></p></div><div class="glossary-group">
+        <div class="glossary-group-label">Liquidity</div>
+        <div class="glossary-grid">
+          <div class="glossary-term"><div class="glossary-term-name">HQLA</div><div class="glossary-term-def">High-Quality Liquid Assets. Unencumbered assets a bank can convert to cash quickly with little loss of value under stress. The numerator of the LCR, split into Level 1, 2A and 2B tiers with regulatory haircuts.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">LCR</div><div class="glossary-term-def">Liquidity Coverage Ratio. HQLA divided by net cash outflows over a 30-day stress period; must be at least 100%. Measures short-term liquidity resilience.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">NSFR</div><div class="glossary-term-def">Net Stable Funding Ratio. Available Stable Funding divided by Required Stable Funding over a one-year horizon; must be at least 100%. Measures structural funding stability.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">LMR</div><div class="glossary-term-def">Liquidity Maintenance Ratio. The simpler HKMA liquidity measure reported by smaller (Category 2) institutions in place of the LCR.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">CFR</div><div class="glossary-term-def">Core Funding Ratio. The HKMA stable-funding measure reported by certain institutions in place of the NSFR.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Runoff factor</div><div class="glossary-term-def">The assumed percentage of a deposit or funding line that leaves the bank during a stress window. Stable retail deposits carry low factors; wholesale funding carries high ones.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Haircut</div><div class="glossary-term-def">A regulatory discount applied to an asset's market value to reflect the price realisable under stress. Level 1 HQLA has a 0% haircut; Level 2B can reach 50%.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Survival horizon</div><div class="glossary-term-def">The number of days a bank can meet its obligations under a defined stress scenario before its counterbalancing capacity is exhausted.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Repo</div><div class="glossary-term-def">Repurchase agreement. A sale of securities with a commitment to buy them back later at a higher price — effectively a secured loan that raises cash against collateral.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Reverse repo</div><div class="glossary-term-def">The mirror of a repo: the bank lends cash and receives securities as collateral, earning the repo rate and bringing in HQLA-eligible assets.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">EWI</div><div class="glossary-term-def">Early Warning Indicator. A metric monitored to detect liquidity stress before it reaches the headline ratios — e.g. widening CDS spreads or deposit-outflow pace.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">MAT</div><div class="glossary-term-def">Management Action Trigger. A pre-defined threshold that, once breached, compels a specific agreed response, usually arranged as a green/amber/red ladder.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Encumbrance</div><div class="glossary-term-def">The extent to which assets are pledged as collateral or otherwise committed, making them unavailable to count as HQLA or to be monetised.</div></div>
+        </div>
+      </div>
+      <div class="glossary-group">
+        <div class="glossary-group-label">Capital</div>
+        <div class="glossary-grid">
+          <div class="glossary-term"><div class="glossary-term-name">CET1</div><div class="glossary-term-def">Common Equity Tier 1. The highest-quality regulatory capital — mainly common shares and retained earnings — that absorbs losses first.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">CET1 ratio</div><div class="glossary-term-def">CET1 capital divided by total risk-weighted assets. The core measure of a bank's capital strength.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">RWA</div><div class="glossary-term-def">Risk-Weighted Assets. Assets scaled by their riskiness; the denominator of capital ratios. Riskier exposures attract higher weights and consume more capital.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Tier 1 / Tier 2</div><div class="glossary-term-def">Layers of regulatory capital. Tier 1 (CET1 + Additional Tier 1) is going-concern capital; Tier 2 is gone-concern capital that absorbs losses in resolution.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Output floor</div><div class="glossary-term-def">A Basel III limit preventing a bank's internally-modelled RWA from falling below 72.5% of the standardised approach, capping model-driven capital relief.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Buffers</div><div class="glossary-term-def">Capital required above the minimum — the capital conservation buffer, countercyclical buffer, and surcharges for systemically important banks.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">TLAC</div><div class="glossary-term-def">Total Loss-Absorbing Capacity. The minimum amount of capital and bail-in-able debt a global systemically important bank must hold for resolution.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Leverage ratio</div><div class="glossary-term-def">Tier 1 capital divided by total (non-risk-weighted) exposure. A backstop that limits leverage regardless of risk weights.</div></div>
+        </div>
+      </div>
+      <div class="glossary-group">
+        <div class="glossary-group-label">Interest rate risk</div>
+        <div class="glossary-grid">
+          <div class="glossary-term"><div class="glossary-term-name">IRRBB</div><div class="glossary-term-def">Interest Rate Risk in the Banking Book. The risk to earnings and economic value from interest-rate movements affecting non-trading assets and liabilities.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">EVE</div><div class="glossary-term-def">Economic Value of Equity. The present value of banking-book assets minus liabilities. A measure of the long-term, value-based impact of rate changes.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">NII</div><div class="glossary-term-def">Net Interest Income. Interest earned on assets minus interest paid on liabilities. The short-term, earnings-based measure of rate risk.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">EVS outlier test</div><div class="glossary-term-def">The supervisory test flagging banks whose EVE sensitivity to standardised rate shocks exceeds 15% of Tier 1 capital.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">NMD</div><div class="glossary-term-def">Non-Maturing Deposits. Deposits with no contractual maturity (e.g. current and savings accounts) whose behavioural life must be modelled for rate and liquidity risk.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Duration</div><div class="glossary-term-def">A measure of how much an instrument's value changes with interest rates. Duration matching aligns asset and liability sensitivities to reduce EVE risk.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Basis risk</div><div class="glossary-term-def">The risk that rates on assets and liabilities reprice off different reference rates, so margins move even when the yield curve is stable.</div></div>
+        </div>
+      </div>
+      <div class="glossary-group">
+        <div class="glossary-group-label">Funding &amp; pricing</div>
+        <div class="glossary-grid">
+          <div class="glossary-term"><div class="glossary-term-name">FTP</div><div class="glossary-term-def">Funds Transfer Pricing. The internal mechanism that charges each business for the funding and liquidity it uses and credits it for stable funding provided.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Wholesale funding</div><div class="glossary-term-def">Large, market-sourced funding (interbank, repo, debt issuance) — cheaper to raise in size but more rate-sensitive and flighty than retail deposits.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Operational deposits</div><div class="glossary-term-def">Deposits tied to a client's day-to-day activity (clearing, custody, cash management) that are stickier and receive favourable liquidity treatment.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Intercompany funding</div><div class="glossary-term-def">Funding provided between entities of the same banking group — a key tool for branches and subsidiaries, but watched closely by supervisors for stability.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Central bank reserves</div><div class="glossary-term-def">Balances held at the central bank. The most liquid asset that exists, counting as Level 1 HQLA at a 0% haircut and used to settle obligations.</div></div>
+        </div>
+      </div>
+      <div class="glossary-group">
+        <div class="glossary-group-label">Governance &amp; process</div>
+        <div class="glossary-grid">
+          <div class="glossary-term"><div class="glossary-term-name">ALCO</div><div class="glossary-term-def">Asset-Liability Committee. The senior governance body that sets and oversees balance-sheet strategy, risk limits, and funding policy.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">ICAAP</div><div class="glossary-term-def">Internal Capital Adequacy Assessment Process. A bank's own assessment of the capital it needs for all material risks, reviewed by supervisors.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">ILAAP</div><div class="glossary-term-def">Internal Liquidity Adequacy Assessment Process. The liquidity counterpart to the ICAAP, documenting the bank's liquidity risk and stress framework.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Risk appetite</div><div class="glossary-term-def">The board-set level of risk a bank is willing to take, expressed as limits the business commits to operate within.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">Pillar 2</div><div class="glossary-term-def">The supervisory review process under Basel, where regulators assess risks not fully captured by the standardised Pillar 1 minimums and may add capital.</div></div>
+          <div class="glossary-term"><div class="glossary-term-name">CFP</div><div class="glossary-term-def">Contingency Funding Plan. The pre-agreed playbook of actions a bank executes when liquidity stress triggers are breached.</div></div>
+        </div>
+      </div>
+    </div>
+
   </div>
 </div>
 
@@ -3458,50 +3124,51 @@
     <div class="ref-col">
 
       <div class="ref-jurisdiction">
-        <div class="ref-jurisdiction-header">Global — Basel Committee (BCBS)</div>
-        <div class="ref-item">
+        <div class="ref-jurisdiction-header"><span class="ref-flag" title="Global"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#2370d8"/><circle cx="11" cy="7.5" r="5" fill="none" stroke="#fff" stroke-width="0.8"/><ellipse cx="11" cy="7.5" rx="2.2" ry="5" fill="none" stroke="#fff" stroke-width="0.7"/><line x1="6" y1="7.5" x2="16" y2="7.5" stroke="#fff" stroke-width="0.7"/></svg></span>Global — Basel Committee (BCBS)</div>
+        <div class="ref-item ref-item-logo-row">
+          <div class="ref-logo" title="Basel Committee / BIS" style="background:#0a2342;width:34px;height:34px;"><span style="color:#fff;font-size:9px;font-weight:700;letter-spacing:0.5px;">BIS</span></div>
           <div class="ref-item-name">Basel III: Global Regulatory Framework<span>Capital adequacy standards — BCBS189</span></div>
-          <a href="https://www.bis.org/publ/bcbs189.htm" target="_blank" class="ref-link">BIS ↗</a>
+          <a href="https://www.bis.org/publ/bcbs189.htm" target="_blank" rel="noopener" class="ref-link">BIS ↗</a>
         </div>
         <div class="ref-item">
           <div class="ref-item-name">IRRBB Standards<span>Interest Rate Risk in the Banking Book — d368, April 2016</span></div>
-          <a href="https://www.bis.org/bcbs/publ/d368.htm" target="_blank" class="ref-link">BIS ↗</a>
+          <a href="https://www.bis.org/bcbs/publ/d368.htm" target="_blank" rel="noopener" class="ref-link">BIS ↗</a>
         </div>
         <div class="ref-item">
           <div class="ref-item-name">Liquidity Coverage Ratio (LCR)<span>Basel III liquidity standard — BCBS238, January 2013</span></div>
-          <a href="https://www.bis.org/publ/bcbs238.htm" target="_blank" class="ref-link">BIS ↗</a>
+          <a href="https://www.bis.org/publ/bcbs238.htm" target="_blank" rel="noopener" class="ref-link">BIS ↗</a>
         </div>
         <div class="ref-item">
           <div class="ref-item-name">Net Stable Funding Ratio (NSFR)<span>Basel III stable funding standard — d295, October 2014</span></div>
-          <a href="https://www.bis.org/bcbs/publ/d295.htm" target="_blank" class="ref-link">BIS ↗</a>
+          <a href="https://www.bis.org/bcbs/publ/d295.htm" target="_blank" rel="noopener" class="ref-link">BIS ↗</a>
         </div>
         <div class="ref-item">
           <div class="ref-item-name">TLAC Standard<span>Total Loss-Absorbing Capacity — FSB, November 2015</span></div>
-          <a href="https://www.fsb.org/2015/11/total-loss-absorbing-capacity-tlac-standard/" target="_blank" class="ref-link">FSB ↗</a>
+          <a href="https://www.fsb.org/2015/11/total-loss-absorbing-capacity-tlac-standard/" target="_blank" rel="noopener" class="ref-link">FSB ↗</a>
         </div>
       </div>
 
       <div class="ref-jurisdiction">
-        <div class="ref-jurisdiction-header">Hong Kong — HKMA <span style="font-size:9px;color:var(--blue-bright);background:#e8f0ff;padding:2px 6px;margin-left:6px;letter-spacing:1px;">PRIMARY FOCUS</span></div>
+        <div class="ref-jurisdiction-header"><span class="ref-flag" title="Hong Kong"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#de2910"/><ellipse cx="11.00" cy="2.90" rx="1.05" ry="2.2" fill="#fff" transform="rotate(0.0 11.00 2.90)"/><ellipse cx="15.37" cy="6.08" rx="1.05" ry="2.2" fill="#fff" transform="rotate(72.0 15.37 6.08)"/><ellipse cx="13.70" cy="11.22" rx="1.05" ry="2.2" fill="#fff" transform="rotate(144.0 13.70 11.22)"/><ellipse cx="8.30" cy="11.22" rx="1.05" ry="2.2" fill="#fff" transform="rotate(216.0 8.30 11.22)"/><ellipse cx="6.63" cy="6.08" rx="1.05" ry="2.2" fill="#fff" transform="rotate(288.0 6.63 6.08)"/><circle cx="11" cy="7.5" r="1.5" fill="#fff"/><circle cx="11.00" cy="2.90" r="0.45" fill="#de2910"/><circle cx="15.37" cy="6.08" r="0.45" fill="#de2910"/><circle cx="13.70" cy="11.22" r="0.45" fill="#de2910"/><circle cx="8.30" cy="11.22" r="0.45" fill="#de2910"/><circle cx="6.63" cy="6.08" r="0.45" fill="#de2910"/></svg></span>Hong Kong — HKMA <span style="font-size:9px;color:var(--blue-bright);background:#e8f0ff;padding:2px 6px;margin-left:6px;letter-spacing:1px;">PRIMARY FOCUS</span></div>
         <div class="ref-item">
           <div class="ref-item-name">SPM IR-1: Interest Rate Risk Management<span>HKMA Supervisory Policy Manual</span></div>
-          <a href="https://www.hkma.gov.hk/media/eng/doc/key-functions/banking-stability/supervisory-policy-manual/IR-1.pdf" target="_blank" class="ref-link">HKMA ↗</a>
+          <a href="https://www.hkma.gov.hk/media/eng/doc/key-functions/banking-stability/supervisory-policy-manual/IR-1.pdf" target="_blank" rel="noopener" class="ref-link">HKMA ↗</a>
         </div>
         <div class="ref-item">
           <div class="ref-item-name">SPM LM-2: Liquidity Risk Management<span>HKMA Supervisory Policy Manual</span></div>
-          <a href="https://www.hkma.gov.hk/media/eng/doc/key-functions/banking-stability/supervisory-policy-manual/LM-2.pdf" target="_blank" class="ref-link">HKMA ↗</a>
+          <a href="https://www.hkma.gov.hk/media/eng/doc/key-functions/banking-stability/supervisory-policy-manual/LM-2.pdf" target="_blank" rel="noopener" class="ref-link">HKMA ↗</a>
         </div>
         <div class="ref-item">
           <div class="ref-item-name">SPM CA-G-5: Supervisory Review Process<span>HKMA Supervisory Policy Manual — Pillar 2 / ICAAP</span></div>
-          <a href="https://www.hkma.gov.hk/media/eng/doc/key-functions/banking-stability/supervisory-policy-manual/CA-G-5.pdf" target="_blank" class="ref-link">HKMA ↗</a>
+          <a href="https://www.hkma.gov.hk/media/eng/doc/key-functions/banking-stability/supervisory-policy-manual/CA-G-5.pdf" target="_blank" rel="noopener" class="ref-link">HKMA ↗</a>
         </div>
         <div class="ref-item">
           <div class="ref-item-name">Banking (Capital) Rules<span>Hong Kong subsidiary legislation</span></div>
-          <a href="https://www.elegislation.gov.hk/hk/cap155L" target="_blank" class="ref-link">eLegs ↗</a>
+          <a href="https://www.elegislation.gov.hk/hk/cap155L" target="_blank" rel="noopener" class="ref-link">eLegs ↗</a>
         </div>
         <div class="ref-item">
           <div class="ref-item-name">HKMA Supervisory Policy Manual — Full Index<span>All SPM modules</span></div>
-          <a href="https://www.hkma.gov.hk/eng/regulatory-resources/regulatory-guides/supervisory-policy-manual/" target="_blank" class="ref-link">HKMA ↗</a>
+          <a href="https://www.hkma.gov.hk/eng/regulatory-resources/regulatory-guides/supervisory-policy-manual/" target="_blank" rel="noopener" class="ref-link">HKMA ↗</a>
         </div>
       </div>
     </div>
@@ -3510,54 +3177,54 @@
     <div class="ref-col">
 
       <div class="ref-jurisdiction">
-        <div class="ref-jurisdiction-header">UK — PRA / Bank of England</div>
+        <div class="ref-jurisdiction-header"><span class="ref-flag" title="United Kingdom"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#012169"/><path d="M0 0l22 15M22 0L0 15" stroke="#fff" stroke-width="2.2"/><path d="M0 0l22 15M22 0L0 15" stroke="#C8102E" stroke-width="1.2"/><path d="M11 0v15M0 7.5h22" stroke="#fff" stroke-width="3.5"/><path d="M11 0v15M0 7.5h22" stroke="#C8102E" stroke-width="2"/></svg></span>UK — PRA / Bank of England</div>
         <div class="ref-item">
           <div class="ref-item-name">PRA IRRBB Rules (ICAA Part)<span>Interest Rate Risk in the Banking Book — PRA Rulebook</span></div>
-          <a href="https://www.prarulebook.co.uk/rulebook/Content/Part/214760/09-05-2026" target="_blank" class="ref-link">PRA ↗</a>
+          <a href="https://www.prarulebook.co.uk/rulebook/Content/Part/214760/09-05-2026" target="_blank" rel="noopener" class="ref-link">PRA ↗</a>
         </div>
         <div class="ref-item">
           <div class="ref-item-name">PRA Rulebook: Liquidity<span>Liquidity regulatory requirements</span></div>
-          <a href="https://www.prarulebook.co.uk/rulebook/Home/Handbook" target="_blank" class="ref-link">PRA ↗</a>
+          <a href="https://www.prarulebook.co.uk/rulebook/Home/Handbook" target="_blank" rel="noopener" class="ref-link">PRA ↗</a>
         </div>
         <div class="ref-item">
           <div class="ref-item-name">SoP5/15: Pillar 2 Methodologies<span>PRA's approach to setting Pillar 2 capital including IRRBB</span></div>
-          <a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2015/the-pras-methodologies-for-setting-pillar-2-capital" target="_blank" class="ref-link">BoE ↗</a>
+          <a href="https://www.bankofengland.co.uk/prudential-regulation/publication/2015/the-pras-methodologies-for-setting-pillar-2-capital" target="_blank" rel="noopener" class="ref-link">BoE ↗</a>
         </div>
       </div>
 
       <div class="ref-jurisdiction">
-        <div class="ref-jurisdiction-header">Europe — EBA / ECB</div>
+        <div class="ref-jurisdiction-header"><span class="ref-flag" title="European Union"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#003399"/><g fill="#FFCC00"><circle cx="11" cy="3" r="0.7"/><circle cx="14" cy="3.8" r="0.7"/><circle cx="16" cy="6" r="0.7"/><circle cx="16.8" cy="8.8" r="0.7"/><circle cx="16" cy="11" r="0.7"/><circle cx="14" cy="12.5" r="0.7"/><circle cx="11" cy="13" r="0.7"/><circle cx="8" cy="12.5" r="0.7"/><circle cx="6" cy="11" r="0.7"/><circle cx="5.2" cy="8.8" r="0.7"/><circle cx="6" cy="6" r="0.7"/><circle cx="8" cy="3.8" r="0.7"/></g></svg></span>Europe — EBA / ECB</div>
         <div class="ref-item">
           <div class="ref-item-name">EBA Guidelines on IRRBB and CSRBB<span>EBA/GL/2022/14 — October 2022</span></div>
-          <a href="https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/supervisory-review-and-evaluation-process-srep-0" target="_blank" class="ref-link">EBA ↗</a>
+          <a href="https://www.eba.europa.eu/activities/single-rulebook/regulatory-activities/supervisory-review-and-evaluation-process-srep-0" target="_blank" rel="noopener" class="ref-link">EBA ↗</a>
         </div>
         <div class="ref-item">
           <div class="ref-item-name">ECB Guide to Internal Models<span>ECB Banking Supervision</span></div>
-          <a href="https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides202004_internalmodels.en.pdf" target="_blank" class="ref-link">ECB ↗</a>
+          <a href="https://www.bankingsupervision.europa.eu/ecb/pub/pdf/ssm.supervisory_guides202004_internalmodels.en.pdf" target="_blank" rel="noopener" class="ref-link">ECB ↗</a>
         </div>
       </div>
 
       <div class="ref-jurisdiction">
-        <div class="ref-jurisdiction-header">United States — Federal Reserve / OCC</div>
+        <div class="ref-jurisdiction-header"><span class="ref-flag" title="United States"><svg viewBox="0 0 22 15"><rect width="22" height="15" fill="#fff"/><g fill="#B22234"><rect width="22" height="1.15" y="0"/><rect width="22" height="1.15" y="2.3"/><rect width="22" height="1.15" y="4.6"/><rect width="22" height="1.15" y="6.9"/><rect width="22" height="1.15" y="9.2"/><rect width="22" height="1.15" y="11.5"/><rect width="22" height="1.15" y="13.8"/></g><rect width="9" height="8.05" fill="#3C3B6E"/></svg></span>United States — Federal Reserve / OCC</div>
         <div class="ref-item">
           <div class="ref-item-name">SR 12-7: Funds Transfer Pricing Guidance<span>Federal Reserve supervisory letter</span></div>
-          <a href="https://www.federalreserve.gov/supervisionreg/srletters/sr1207.htm" target="_blank" class="ref-link">Fed ↗</a>
+          <a href="https://www.federalreserve.gov/supervisionreg/srletters/sr1207.htm" target="_blank" rel="noopener" class="ref-link">Fed ↗</a>
         </div>
         <div class="ref-item">
           <div class="ref-item-name">OCC: Interest Rate Risk — Comptroller's Handbook<span>Office of the Comptroller of the Currency</span></div>
-          <a href="https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/interest-rate-risk/index-interest-rate-risk.html" target="_blank" class="ref-link">OCC ↗</a>
+          <a href="https://www.occ.gov/publications-and-resources/publications/comptrollers-handbook/files/interest-rate-risk/index-interest-rate-risk.html" target="_blank" rel="noopener" class="ref-link">OCC ↗</a>
         </div>
       </div>
 
       <div class="ref-jurisdiction">
-        <div class="ref-jurisdiction-header">Mexico — CNBV / Banxico</div>
+        <div class="ref-jurisdiction-header"><span class="ref-flag" title="Mexico"><svg viewBox="0 0 22 15"><rect width="7.33" height="15" fill="#006847"/><rect width="7.33" height="15" x="7.33" fill="#fff"/><rect width="7.33" height="15" x="14.66" fill="#CE1126"/><circle cx="11" cy="7.5" r="1.6" fill="none" stroke="#6b4423" stroke-width="0.5"/></svg></span>Mexico — CNBV / Banxico</div>
         <div class="ref-item">
           <div class="ref-item-name">CNBV: Circular Única de Bancos (CUB)<span>Primary banking regulation — Comisión Nacional Bancaria y de Valores</span></div>
-          <a href="https://www.cnbv.gob.mx/Regulacion/Paginas/Circulares.aspx" target="_blank" class="ref-link">CNBV ↗</a>
+          <a href="https://www.cnbv.gob.mx/Regulacion/Paginas/Circulares.aspx" target="_blank" rel="noopener" class="ref-link">CNBV ↗</a>
         </div>
         <div class="ref-item">
           <div class="ref-item-name">Banxico: Disposiciones de Carácter General<span>Banco de México regulatory circulars</span></div>
-          <a href="https://www.banxico.org.mx/marco-normativo/regulacion-emitida-por-banxico/disposiciones/d/disposiciones-de-caracter-gen.html" target="_blank" class="ref-link">Banxico ↗</a>
+          <a href="https://www.banxico.org.mx/marco-normativo/regulacion-emitida-por-banxico/disposiciones/d/disposiciones-de-caracter-gen.html" target="_blank" rel="noopener" class="ref-link">Banxico ↗</a>
         </div>
       </div>
     </div>
@@ -3567,40 +3234,43 @@
   <div class="edu-books-grid">
     <div class="edu-col">
       <div class="ref-col-header ref-col-header-big">Education Programmes</div>
-      <div class="ref-item">
+      <div class="ref-item ref-item-logo-row">
+        <div class="ref-logo" title="CFA Institute" style="background:#0a2342;"><span style="color:#fff;font-size:11px;font-weight:700;letter-spacing:0.5px;">CFA</span></div>
         <div class="ref-item-name">CFA Program<span>Chartered Financial Analyst — CFA Institute</span></div>
-        <a href="https://www.cfainstitute.org/programs/cfa-program" target="_blank" class="ref-link">CFA ↗</a>
+        <a href="https://www.cfainstitute.org/programs/cfa-program" target="_blank" rel="noopener" class="ref-link">CFA ↗</a>
       </div>
-      <div class="ref-item">
+      <div class="ref-item ref-item-logo-row">
+        <div class="ref-logo" title="GARP" style="background:#1a4d8f;"><span style="color:#fff;font-size:10px;font-weight:700;letter-spacing:0.3px;">FRM</span></div>
         <div class="ref-item-name">FRM — Financial Risk Manager<span>Global Association of Risk Professionals (GARP)</span></div>
-        <a href="https://www.garp.org/frm" target="_blank" class="ref-link">GARP ↗</a>
+        <a href="https://www.garp.org/frm" target="_blank" rel="noopener" class="ref-link">GARP ↗</a>
       </div>
-      <div class="ref-item">
+      <div class="ref-item ref-item-logo-row">
+        <div class="ref-logo" title="CQF Institute" style="background:#00b4d8;"><span style="color:#fff;font-size:11px;font-weight:700;letter-spacing:0.3px;">CQF</span></div>
         <div class="ref-item-name">CQF — Certificate in Quantitative Finance<span>CQF Institute</span></div>
-        <a href="https://www.cqf.com" target="_blank" class="ref-link">CQF ↗</a>
+        <a href="https://www.cqf.com" target="_blank" rel="noopener" class="ref-link">CQF ↗</a>
       </div>
     </div>
     <div class="edu-col">
       <div class="ref-col-header ref-col-header-big">Key Texts</div>
       <div class="ref-item">
         <div class="ref-item-name">Asset Liability Management Optimisation<span>Beata Lubinska — Wiley Finance, 2020</span></div>
-        <a href="https://www.wiley.com/en-us/Asset+Liability+Management+Optimisation%3A+A+Practitioner%27s+Guide+to+Balance+Sheet+Management+and+Remodelling-p-9781119635512" target="_blank" class="ref-link">Wiley ↗</a>
+        <a href="https://www.wiley.com/en-us/Asset+Liability+Management+Optimisation%3A+A+Practitioner%27s+Guide+to+Balance+Sheet+Management+and+Remodelling-p-9781119635512" target="_blank" rel="noopener" class="ref-link">Wiley ↗</a>
       </div>
       <div class="ref-item">
         <div class="ref-item-name">Interest Rate Risk in the Banking Book<span>Beata Lubinska — Wiley Finance, 2021</span></div>
-        <a href="https://www.wiley.com/en-us/Interest+Rate+Risk+in+the+Banking+Book%3A+A+Best+Practice+Guide+to+Management+and+Hedging-p-9781119755012" target="_blank" class="ref-link">Wiley ↗</a>
+        <a href="https://www.wiley.com/en-us/Interest+Rate+Risk+in+the+Banking+Book%3A+A+Best+Practice+Guide+to+Management+and+Hedging-p-9781119755012" target="_blank" rel="noopener" class="ref-link">Wiley ↗</a>
       </div>
       <div class="ref-item">
         <div class="ref-item-name">Options, Futures, and Other Derivatives<span>John C. Hull — Pearson</span></div>
-        <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938" target="_blank" class="ref-link">Pearson ↗</a>
+        <a href="https://www.pearson.com/en-us/subject-catalog/p/options-futures-and-other-derivatives/P200000005938" target="_blank" rel="noopener" class="ref-link">Pearson ↗</a>
       </div>
       <div class="ref-item">
         <div class="ref-item-name">Risk Management and Financial Institutions<span>John C. Hull — Wiley</span></div>
-        <a href="https://www.wiley.com/en-us/Risk+Management+and+Financial+Institutions%2C+6th+Edition-p-9781119932482" target="_blank" class="ref-link">Wiley ↗</a>
+        <a href="https://www.wiley.com/en-us/Risk+Management+and+Financial+Institutions%2C+6th+Edition-p-9781119932482" target="_blank" rel="noopener" class="ref-link">Wiley ↗</a>
       </div>
       <div class="ref-item">
         <div class="ref-item-name">The Fundamentals of Risk Measurement<span>Chris Marrison — McGraw-Hill</span></div>
-        <a href="https://www.amazon.com/Fundamentals-Risk-Measurement-Christopher-Marrison/dp/0071386270" target="_blank" class="ref-link">Amazon ↗</a>
+        <a href="https://www.amazon.com/Fundamentals-Risk-Measurement-Christopher-Marrison/dp/0071386270" target="_blank" rel="noopener" class="ref-link">Amazon ↗</a>
       </div>
     </div>
   </div>
@@ -3608,12 +3278,97 @@
     </div>
   </div>
 </div>
+
+<!-- RESEARCH PAGE (standalone) -->
+<div id="page-research" style="display:none">
+  <div class="ref-page">
+    <div class="ref-page-hero">
+      <div class="ref-page-eyebrow">almcompass.com / Research</div>
+      <div class="ref-page-title">Author’s <span class="g">research</span><br>and articles.</div>
+      <div class="ref-page-desc">Long-form articles and a working paper on ALM topics.</div>
+    </div>
+    <div class="ref-page-body"><div class="kicker">Latest writing</div><div class="latest-articles"><a class="article-row" href="https://www.linkedin.com/pulse/basel-iii-endgame-what-final-rule-means-treasury-alm-morales-cfa-hwbjc/" target="_blank" rel="noopener"><div class="article-num">Latest</div><div><div class="new-article-title">Basel III Endgame: What the Final Rule Means for Treasury &amp; ALM</div><div class="new-article-topic">Regulation / Treasury</div></div><div class="article-tag">Read &nearr;</div></a><a class="article-row" href="https://www.linkedin.com/pulse/bayesian-statistics-liquidity-risk-management-daniel-morales-cfa-b8sjf/" target="_blank" rel="noopener"><div class="article-num">Latest</div><div><div class="new-article-title">Bayesian Statistics in Liquidity Risk Management</div><div class="new-article-topic">Quantitative methods / Liquidity</div></div><div class="article-tag">Read &nearr;</div></a></div>
+      <div class="research-layout">
+        <div>
+          <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);padding-bottom:16px;border-bottom:1px solid var(--rule);margin-bottom:0">Series — The ALM Efficient Frontier</div>
+          <div class="article-list">
+            <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-1-why-banks-leave-money-morales-cfa-8fmac/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+              <div class="article-num">Part 01</div>
+              <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">Why Banks Leave Money on the Table</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">The conservative trap and the efficient frontier hypothesis</div></div>
+              <div class="article-tag">Read ↗</div>
+            </a>
+            <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-2-objective-constraints-morales-cfa-9scyf/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+              <div class="article-num">Part 02</div>
+              <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">The Objective &amp; Constraints</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">Defining the optimisation problem for the balance sheet</div></div>
+              <div class="article-tag">Read ↗</div>
+            </a>
+            <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-3-lemonade-stand-analogy-morales-cfa-tgcwc/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+              <div class="article-num">Part 03</div>
+              <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">The Lemonade Stand Analogy</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">KKT optimisation explained in plain language</div></div>
+              <div class="article-tag">Read ↗</div>
+            </a>
+            <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-4-balance-sheet-daniel-morales-cfa-ndpkc/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+              <div class="article-num">Part 04</div>
+              <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">The Balance Sheet Base Case</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">Full tables, equations, and a USD 100bn worked example</div></div>
+              <div class="article-tag">Read ↗</div>
+            </a>
+            <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-5-optimisation-daniel-morales-cfa-nhzvc/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+              <div class="article-num">Part 05</div>
+              <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">The Optimisation</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">Two levers, the feasible region, and shadow prices</div></div>
+              <div class="article-tag">Read ↗</div>
+            </a>
+            <a class="article-row" href="https://www.linkedin.com/pulse/alm-efficient-frontier-part-6-solving-ai-idea-daniel-morales-cfa-vg49c/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+              <div class="article-num">Part 06</div>
+              <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">Solving with A.I (Idea)</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">An agentic AI architecture for the constrained balance sheet</div></div>
+              <div class="article-tag">Read ↗</div>
+            </a>
+          </div>
+
+          <div style="font-size:11px;font-weight:600;letter-spacing:2px;text-transform:uppercase;color:var(--text-muted);padding-bottom:16px;border-bottom:1px solid var(--rule);margin-bottom:0;margin-top:56px">Standalone Articles</div>
+          <div class="article-list">
+            <a class="article-row" href="https://www.linkedin.com/pulse/capital-optimisation-banks-daniel-morales-cfa-j0cyc/" target="_blank" rel="noopener" style="text-decoration:none;color:inherit;">
+              <div class="article-num">New</div>
+              <div><div style="font-size:14px;font-weight:500;color:var(--text-primary);line-height:1.4;">Capital Optimisation in Banks</div><div style="font-size:12px;font-weight:300;color:var(--text-muted);margin-top:3px;">RWA efficiency, CET1 levers, and the cost of capital on the balance sheet</div></div>
+              <div class="article-tag">Read ↗</div>
+            </a>
+          </div>
+        </div>
+
+        <div class="research-sidebar">
+          <div class="sidebar-card">
+            <div class="sidebar-card-label">Working Paper · SSRN</div>
+            <div class="sidebar-card-title">The ALM Efficient Frontier: A Constrained Optimisation Framework</div>
+            <div class="sidebar-meta">
+              <div class="sidebar-meta-row"><div class="smr-key">Status</div><div style="font-size:12px;font-weight:500;color:var(--text-primary);">Draft</div></div>
+              <div class="sidebar-meta-row"><div class="smr-key">Published</div><div style="font-size:12px;font-weight:500;color:var(--text-primary);">5 May 2026</div></div>
+              <div class="sidebar-meta-row"><div class="smr-key">Author</div><div style="font-size:12px;font-weight:500;color:var(--text-primary);">D. Morales Chavez, CFA</div></div>
+              <div class="sidebar-meta-row"><div class="smr-key">Host</div><div style="font-size:12px;font-weight:500;color:var(--text-primary);">SSRN</div></div>
+            </div>
+            <a href="https://papers.ssrn.com/sol3/papers.cfm?abstract_id=6717060" target="_blank" rel="noopener" class="sidebar-btn">Read on SSRN →</a>
+          </div>
+          <div class="sidebar-card" style="margin-top:24px;">
+            <div class="sidebar-card-label">Interactive · Dashboard</div>
+            <div class="sidebar-card-title">The ALM Efficient Frontier Dashboard</div>
+            <div style="font-size:13px;font-weight:300;color:var(--text-secondary);line-height:1.6;margin-bottom:20px;">An interactive tool to explore the feasible region, constraints, and shadow prices of the constrained balance sheet.</div>
+            <a href="https://danielmc21.github.io/ALM/" target="_blank" rel="noopener" class="sidebar-btn">Open dashboard →</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="page-resources" style="display:none"><main class="ref-page"><div class="ref-page-hero"><div class="ref-page-eyebrow">The practitioner's desk</div><h1 class="ref-page-title">Resources for<br><span class="g">Treasury practice.</span></h1><p class="ref-page-desc">Guides, a desk dictionary, and video learning from ALM Compass. Start here, then explore the training and research.</p></div><div class="ref-page-body"><div class="resource-grid">
+<a class="resource-card guide-card" href="Basel_III_Endgame_Treasurers_Guide.pdf" target="_blank" rel="noopener"><span class="kicker">Practitioner guide / PDF</span><div class="resource-symbol" aria-hidden="true">III<span>BASEL</span></div><h3>Basel III Endgame</h3><p>A Treasurer's guide to the final rule and its implications for Treasury and ALM.</p><span class="resource-link">Open the guide &nearr;</span></a>
+<a class="resource-card dictionary-card" href="ALM%20Dictionary.pdf" target="_blank" rel="noopener"><span class="kicker">Desk reference / PDF</span><div class="resource-symbol" aria-hidden="true">Aa<span>ALM / TREASURY</span></div><h3>The ALM Dictionary</h3><p>A reference to keep alongside your training: the language of Treasury and balance-sheet management.</p><span class="resource-link">Open the dictionary &nearr;</span></a>
+<a class="resource-card video-card" href="https://www.youtube.com/@ALMCompass" target="_blank" rel="noopener"><span class="kicker">Watch &amp; learn / YouTube</span><div class="resource-symbol" aria-hidden="true">▷<span>ALM COMPASS</span></div><h3>A different way to learn.</h3><p>Visit ALM Compass on YouTube for another perspective on the balance sheet.</p><span class="resource-link">Explore the channel &nearr;</span></a></div><div class="resource-next"><h2>Keep building your toolkit.</h2><p>Explore the courses or subscribe for new guides, research, and future tools.</p><a class="btn-primary" href="#training">Explore training</a> <button class="btn-secondary" onclick="openSubModal()">Get updates</button></div></div></main></div>
 <script>
   function toggleMenu() {
-    document.getElementById('mobileMenu').classList.toggle('open');
+    var open = document.getElementById('mobileMenu').classList.toggle('open');
+    document.getElementById('hamburger').setAttribute('aria-expanded', String(open));
   }
 
-  var pages = ['home', 'training', 'observatory', 'references', 'about'];
+  var pages = ['home', 'training', 'observatory', 'research', 'resources', 'references', 'about'];
 
   function showPage(page) {
     // Hide all pages
@@ -3630,9 +3385,16 @@
     document.querySelectorAll('.nav-link-btn').forEach(function(el) {
       el.classList.remove('active');
     });
+    document.getElementById('mobileMenu').classList.remove('open');
+    document.getElementById('hamburger').setAttribute('aria-expanded', 'false');
+    if (page === 'resources') document.getElementById('nav-resources-desktop').classList.add('active');
     if (page === 'references') {
       var ref = document.getElementById('nav-ref-desktop');
       if (ref) ref.classList.add('active');
+    }
+    if (page === 'research') {
+      var rs = document.getElementById('nav-research-desktop');
+      if (rs) rs.classList.add('active');
     }
     if (page === 'home') {
       var home = document.getElementById('nav-home-desktop');
@@ -3656,6 +3418,7 @@
       home: 'The ALM Compass — Navigate the Balance Sheet',
       training: 'Training — The ALM Compass',
       observatory: 'The Observatory — The ALM Compass',
+      research: 'Research — The ALM Compass', resources: 'Resources — The ALM Compass',
       references: 'References — The ALM Compass',
       about: 'About the Author — The ALM Compass'
     };
@@ -3663,25 +3426,33 @@
 
     // Update URL hash (so the section is shareable/bookmarkable)
     if (window.history && history.replaceState) {
-      var target = (page === 'home') ? location.pathname + location.search : '#' + page;
-      history.replaceState(null, '', target);
+      var hashTarget = (page === 'home') ? location.pathname + location.search : '#' + page;
+      if (location.hash !== (page === 'home' ? '' : '#' + page)) history.pushState(null, '', hashTarget);
     }
 
     // Scroll to top
     window.scrollTo(0, 0);
+
+    // Reveal any in-view animated elements on the newly shown page
+    if (target) {
+      requestAnimationFrame(function() {
+        target.querySelectorAll('.reveal').forEach(function(el) {
+          var r = el.getBoundingClientRect();
+          if (r.top < window.innerHeight && r.bottom > -50) el.classList.add('visible');
+        });
+      });
+    }
   }
 
   // Route from the URL hash on load (e.g. almcompass.com/#observatory)
   function routeFromHash() {
     var h = (location.hash || '').replace('#', '').toLowerCase();
-    var valid = ['home','training','observatory','references','about'];
+    var valid = ['home','training','observatory','research','resources','references','about'];
     if (h === 'alm') { showPage('training'); return; }
     if (h && valid.indexOf(h) !== -1 && h !== 'home') {
       showPage(h);
     } else {
-      // default home active state
-      var home = document.getElementById('nav-home-desktop');
-      if (home) home.classList.add('active');
+      showPage('home');
     }
   }
 
@@ -3695,7 +3466,7 @@
     currentSlide = 0;
 
     // Update course cards
-    document.querySelectorAll('.course-card').forEach(function(c) { c.classList.remove('active'); });
+    document.querySelectorAll('#page-training .course-card').forEach(function(c) { c.classList.remove('active'); });
     document.getElementById('course-card-' + course).classList.add('active');
 
     // Show the right slide set
@@ -3724,8 +3495,15 @@
     document.getElementById('slide-prev').disabled = currentSlide === 0;
     var nextBtn = document.getElementById('slide-next');
     if (currentSlide === totalSlides - 1) {
-      nextBtn.textContent = 'Finish';
-      nextBtn.classList.remove('primary');
+      var order = ['business', 'liquidity', 'capital', 'irrbb', 'ftp'];
+      var ci = order.indexOf(currentCourse);
+      if (ci > -1 && ci < order.length - 1) {
+        nextBtn.innerHTML = 'Next course \u2192';
+        nextBtn.classList.add('primary');
+      } else {
+        nextBtn.textContent = 'Explore resources →';
+        nextBtn.classList.remove('primary');
+      }
     } else {
       nextBtn.innerHTML = 'Next \u2192';
       nextBtn.classList.add('primary');
@@ -3742,15 +3520,48 @@
     }
   }
 
+  var courseOrder = ['business', 'liquidity', 'capital', 'irrbb', 'ftp'];
+
   function changeSlide(dir) {
     var next = currentSlide + dir;
-    if (next < 0 || next >= totalSlides) return;
+    if (next >= totalSlides) {
+      // "Finish" on the last slide: move on to the next course.
+      var idx = courseOrder.indexOf(currentCourse);
+      if (idx > -1 && idx < courseOrder.length - 1) {
+        selectCourse(courseOrder[idx + 1]);
+        var grid = document.querySelector('#page-training .course-grid');
+        if (grid) grid.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else { showPage('resources'); }
+      return;
+    }
+    if (next < 0) return;
     currentSlide = next;
     renderSlides();
   }
 
+  // Keyboard navigation: arrow keys move through slides when Training is open.
+  document.addEventListener('keydown', function(e) {
+    var trainingVisible = document.getElementById('page-training') &&
+                          document.getElementById('page-training').style.display !== 'none';
+    if (!trainingVisible) return;
+    // Don't hijack keys while typing in an input.
+    var tag = (document.activeElement && document.activeElement.tagName) || '';
+    if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'BUTTON' || (document.activeElement && document.activeElement.isContentEditable) || document.getElementById('subModal').classList.contains('open')) return;
+    if (e.key === 'ArrowRight') { changeSlide(1); e.preventDefault(); }
+    if (e.key === 'ArrowLeft')  { changeSlide(-1); e.preventDefault(); }
+  });
+
   // ── SCROLL REVEAL ──
   function initReveal() {
+    var els = document.querySelectorAll('.reveal');
+    // Fallback: if IntersectionObserver is unavailable, leave everything visible.
+    if (!('IntersectionObserver' in window)) {
+      els.forEach(function(el) { el.classList.add('visible'); });
+      return;
+    }
+    // Enable the hide-then-animate behaviour only now that JS is running.
+    document.documentElement.classList.add('js-reveal');
+
     var observer = new IntersectionObserver(function(entries) {
       entries.forEach(function(entry) {
         if (entry.isIntersecting) {
@@ -3760,7 +3571,23 @@
       });
     }, { threshold: 0.12 });
 
-    document.querySelectorAll('.reveal').forEach(function(el) { observer.observe(el); });
+    els.forEach(function(el) {
+      // Reveal anything already in or above the viewport right away.
+      var r = el.getBoundingClientRect();
+      if (r.top < window.innerHeight && r.bottom > 0) {
+        el.classList.add('visible');
+      } else {
+        observer.observe(el);
+      }
+    });
+
+    // Safety net: never let content stay hidden. After 4s reveal anything left.
+    setTimeout(function() {
+      document.querySelectorAll('.reveal:not(.visible)').forEach(function(el) {
+        var r = el.getBoundingClientRect();
+        if (r.top < window.innerHeight && r.bottom > 0) el.classList.add('visible');
+      });
+    }, 4000);
   }
 
   // ── COUNT-UP STATS ──
@@ -3782,238 +3609,9 @@
   }
 
 
-  // ── OBSERVATORY SLIDESHOW ──
-  var currentBank = 'hsbc';
-  var currentObsSlide = 0;
-  var totalObsSlides = 6;
-
-  function selectBank(bank) {
-    currentBank = bank;
-    currentObsSlide = 0;
-    document.querySelectorAll('#page-observatory .course-card').forEach(function(c) { c.classList.remove('active'); });
-    var card = document.getElementById('bank-card-' + bank);
-    if (card) card.classList.add('active');
-    document.querySelectorAll('.bank-slides').forEach(function(s) { s.style.display = 'none'; });
-    document.getElementById('bankslides-' + bank).style.display = 'block';
-    renderObsSlides();
-  }
-
-  function renderObsSlides() {
-    var container = document.getElementById('bankslides-' + currentBank);
-    var slides = container.querySelectorAll('.slide-content');
-    totalObsSlides = slides.length;
-    slides.forEach(function(s, i) { s.classList.toggle('active', i === currentObsSlide); });
-    document.getElementById('obs-progress-fill').style.width = ((currentObsSlide + 1) / totalObsSlides * 100) + '%';
-    document.getElementById('obs-counter').textContent = (currentObsSlide + 1) + ' / ' + totalObsSlides;
-    document.getElementById('obs-prev').disabled = currentObsSlide === 0;
-    var nextBtn = document.getElementById('obs-next');
-    if (currentObsSlide === totalObsSlides - 1) {
-      nextBtn.textContent = 'Finish';
-      nextBtn.classList.remove('primary');
-    } else {
-      nextBtn.innerHTML = 'Next \u2192';
-      nextBtn.classList.add('primary');
-    }
-    var dotsEl = document.getElementById('obs-dots');
-    dotsEl.innerHTML = '';
-    for (var i = 0; i < totalObsSlides; i++) {
-      var dot = document.createElement('div');
-      dot.className = 'slide-dot' + (i === currentObsSlide ? ' active' : '');
-      (function(idx) { dot.onclick = function() { currentObsSlide = idx; renderObsSlides(); }; })(i);
-      dotsEl.appendChild(dot);
-    }
-  }
-
-  function goToResearch() {
-    showPage('home');
-    setTimeout(function() {
-      var el = document.getElementById('research-anchor');
-      if (el) el.scrollIntoView({ behavior: 'smooth' });
-    }, 80);
-  }
-
-
-  // ── CURRENCY TOGGLE (HK table) ──
-  // USD/HKD peg 7.78. HK table cells have id="hk-{metric}-{bank}".
-  // Data holds USD and HKD HTML per cell.
-  var hkCellData = {
-    usd: {
-    "hk-total_assets-hsbc": "$1,501.7bn",
-    "hk-customer_deposits-hsbc": "$912.2bn",
-    "hk-intercompany_funding-hsbc": "$49.8bn",
-    "hk-loans_and_advances-hsbc": "$468.1bn",
-    "hk-hqla-hsbc": "$277.6bn",
-    "hk-intercompany_lending-hsbc": "$24.7bn",
-    "hk-cet1_capital-hsbc": "$72.4bn",
-    "hk-total_rwa-hsbc": "$380.2bn",
-    "hk-total_assets-bochk": "$547.2bn",
-    "hk-customer_deposits-bochk": "$378.7bn",
-    "hk-loans_and_advances-bochk": "$219.5bn",
-    "hk-hqla-bochk": "$142.3bn",
-    "hk-cet1_capital-bochk": "$38.0bn",
-    "hk-total_rwa-bochk": "$158.3bn",
-    "hk-total_assets-hangseng": "$233.8bn",
-    "hk-customer_deposits-hangseng": "$164.9bn",
-    "hk-intercompany_funding-hangseng": "$3.6bn",
-    "hk-loans_and_advances-hangseng": "$101.2bn",
-    "hk-hqla-hangseng": "$62.5bn",
-    "hk-intercompany_lending-hangseng": "$6.1bn",
-    "hk-cet1_capital-hangseng": "$15.9bn",
-    "hk-total_rwa-hangseng": "$68.3bn",
-    "hk-total_assets-ms": "$9.4bn",
-    "hk-customer_deposits-ms": "$6.9bn",
-    "hk-intercompany_funding-ms": "$0.8bn",
-    "hk-loans_and_advances-ms": "$5.7bn",
-    "hk-cet1_capital-ms": "$2.2bn",
-    "hk-total_rwa-ms": "$4.9bn",
-    "hk-eve_200bp-ms": "&lt;$0.1bn loss",
-    "hk-total_assets-jpm": "$22.1bn",
-    "hk-customer_deposits-jpm": "$15.2bn",
-    "hk-intercompany_funding-jpm": "$0.4bn",
-    "hk-loans_and_advances-jpm": "$2.6bn",
-    "hk-intercompany_lending-jpm": "$11.7bn",
-    "hk-total_assets-bofa": "$11.7bn",
-    "hk-customer_deposits-bofa": "$6.8bn",
-    "hk-intercompany_funding-bofa": "$4.6bn",
-    "hk-loans_and_advances-bofa": "$2.9bn",
-    "hk-hqla-bofa": "$2.4bn",
-    "hk-intercompany_lending-bofa": "$4.5bn",
-    "hk-total_assets-gs": "$0.2bn",
-    "hk-intercompany_lending-gs": "&lt;$0.1bn",
-    "hk-cet1_capital-gs": "$0.1bn",
-    "hk-total_rwa-gs": "$0.1bn"
-},
-    hkd: {
-    "hk-total_assets-hsbc": "HK$11,683.2bn",
-    "hk-customer_deposits-hsbc": "HK$7,097.0bn",
-    "hk-intercompany_funding-hsbc": "HK$387.7bn",
-    "hk-loans_and_advances-hsbc": "HK$3,641.8bn",
-    "hk-hqla-hsbc": "HK$2,160.0bn",
-    "hk-intercompany_lending-hsbc": "HK$192.4bn",
-    "hk-cet1_capital-hsbc": "HK$563.5bn",
-    "hk-total_rwa-hsbc": "HK$2,957.9bn",
-    "hk-total_assets-bochk": "HK$4,257.2bn",
-    "hk-customer_deposits-bochk": "HK$2,946.2bn",
-    "hk-loans_and_advances-bochk": "HK$1,707.6bn",
-    "hk-hqla-bochk": "HK$1,107.2bn",
-    "hk-cet1_capital-bochk": "HK$295.7bn",
-    "hk-total_rwa-bochk": "HK$1,231.6bn",
-    "hk-total_assets-hangseng": "HK$1,819.1bn",
-    "hk-customer_deposits-hangseng": "HK$1,283.3bn",
-    "hk-intercompany_funding-hangseng": "HK$27.8bn",
-    "hk-loans_and_advances-hangseng": "HK$787.4bn",
-    "hk-hqla-hangseng": "HK$486.2bn",
-    "hk-intercompany_lending-hangseng": "HK$47.5bn",
-    "hk-cet1_capital-hangseng": "HK$123.7bn",
-    "hk-total_rwa-hangseng": "HK$531.5bn",
-    "hk-total_assets-ms": "HK$73.0bn",
-    "hk-customer_deposits-ms": "HK$53.6bn",
-    "hk-intercompany_funding-ms": "HK$6.6bn",
-    "hk-loans_and_advances-ms": "HK$44.2bn",
-    "hk-cet1_capital-ms": "HK$16.8bn",
-    "hk-total_rwa-ms": "HK$38.3bn",
-    "hk-eve_200bp-ms": "&lt;HK$0.1bn loss",
-    "hk-total_assets-jpm": "HK$171.6bn",
-    "hk-customer_deposits-jpm": "HK$118.3bn",
-    "hk-intercompany_funding-jpm": "HK$3.0bn",
-    "hk-loans_and_advances-jpm": "HK$20.5bn",
-    "hk-intercompany_lending-jpm": "HK$91.1bn",
-    "hk-total_assets-bofa": "HK$91.0bn",
-    "hk-customer_deposits-bofa": "HK$52.6bn",
-    "hk-intercompany_funding-bofa": "HK$36.0bn",
-    "hk-loans_and_advances-bofa": "HK$22.6bn",
-    "hk-hqla-bofa": "HK$18.9bn",
-    "hk-intercompany_lending-bofa": "HK$35.1bn",
-    "hk-total_assets-gs": "HK$1.4bn",
-    "hk-intercompany_lending-gs": "&lt;HK$0.1bn",
-    "hk-cet1_capital-gs": "HK$1.0bn",
-    "hk-total_rwa-gs": "HK$0.4bn"
-}
-  };
-
-  var currentCcy = 'usd';
-
-  function setCcy(ccy) {
-    currentCcy = ccy;
-    document.getElementById('ccy-usd').classList.toggle('active', ccy==='usd');
-    document.getElementById('ccy-hkd').classList.toggle('active', ccy==='hkd');
-    var src = (ccy === 'hkd') ? hkCellData.hkd : hkCellData.usd;
-    for (var id in src) {
-      var el = document.getElementById(id);
-      if (el) el.innerHTML = src[id];
-    }
-    var fn = document.getElementById('obs-fx-note');
-    if (fn) {
-      fn.textContent = (ccy === 'usd')
-        ? 'FX: HKD converted at USD/HKD 7.78 (HK peg, FY2025). Branch USD figures shown as reported; HKD derived. '
-        : 'FX: USD derived from HKD at 7.78. Branch figures (MS Bank Asia, JPM, BofA) shown in native currency where reported. ';
-    }
-  }
-
-  // ── OBSERVATORY REGION TOGGLE ──
-  function selectRegion(region) {
-    document.getElementById('obs-region-hk').classList.toggle('active', region === 'hk');
-    document.getElementById('obs-region-intl').classList.toggle('active', region === 'intl');
-    document.getElementById('obs-tab-hk').classList.toggle('active', region === 'hk');
-    document.getElementById('obs-tab-intl').classList.toggle('active', region === 'intl');
-    if (region === 'intl') renderIntlSlides();
-    else renderObsSlides();
-  }
-
-  // ── INTERNATIONAL SLIDESHOW ──
-  var currentIntlBank = 'jpmc';
-  var currentIntlSlide = 0;
-  var totalIntlSlides = 4;
-
-  function selectBankIntl(bank) {
-    currentIntlBank = bank;
-    currentIntlSlide = 0;
-    document.querySelectorAll('#obs-region-intl .course-card').forEach(function(c){ c.classList.remove('active'); });
-    var card = document.getElementById('bank-card-' + bank);
-    if (card) card.classList.add('active');
-    document.querySelectorAll('#obs-region-intl .bank-slides').forEach(function(s){ s.style.display='none'; });
-    document.getElementById('intlslides-' + bank).style.display = 'block';
-    renderIntlSlides();
-  }
-
-  function renderIntlSlides() {
-    var container = document.getElementById('intlslides-' + currentIntlBank);
-    if (!container) return;
-    var slides = container.querySelectorAll('.slide-content');
-    totalIntlSlides = slides.length;
-    slides.forEach(function(s,i){ s.classList.toggle('active', i===currentIntlSlide); });
-    document.getElementById('intl-progress-fill').style.width = ((currentIntlSlide+1)/totalIntlSlides*100)+'%';
-    document.getElementById('intl-counter').textContent = (currentIntlSlide+1)+' / '+totalIntlSlides;
-    document.getElementById('intl-prev').disabled = currentIntlSlide===0;
-    var nb = document.getElementById('intl-next');
-    if (currentIntlSlide===totalIntlSlides-1){ nb.textContent='Finish'; nb.classList.remove('primary'); }
-    else { nb.innerHTML='Next \u2192'; nb.classList.add('primary'); }
-    var dots = document.getElementById('intl-dots'); dots.innerHTML='';
-    for (var i=0;i<totalIntlSlides;i++){
-      var d=document.createElement('div'); d.className='slide-dot'+(i===currentIntlSlide?' active':'');
-      (function(idx){ d.onclick=function(){ currentIntlSlide=idx; renderIntlSlides(); }; })(i);
-      dots.appendChild(d);
-    }
-  }
-
-  function changeIntlSlide(dir){
-    var n=currentIntlSlide+dir;
-    if (n<0||n>=totalIntlSlides) return;
-    currentIntlSlide=n; renderIntlSlides();
-  }
-
-  function changeObsSlide(dir) {
-    var next = currentObsSlide + dir;
-    if (next < 0 || next >= totalObsSlides) return;
-    currentObsSlide = next;
-    renderObsSlides();
-  }
-
   // Init on load
   window.addEventListener('load', function() {
     renderSlides();
-    renderObsSlides();
-    renderIntlSlides();
     initReveal();
     countUp();
     routeFromHash();
@@ -4033,8 +3631,7 @@
     document.body.style.overflow = '';
     // reset
     var msg = document.getElementById('subMsg');
-    msg.className = 'sub-modal-msg';
-    msg.textContent = '';
+    if (msg) { msg.className = 'sub-modal-msg'; msg.textContent = ''; }
   }
   // Close on Escape
   document.addEventListener('keydown', function(e) {
@@ -4042,6 +3639,27 @@
   });
 
 
+
+  document.querySelectorAll('.course-card[onclick], .nav-brand[onclick]').forEach(function(el) {
+    el.tabIndex = 0; el.setAttribute('role', 'button');
+    el.addEventListener('keydown', function(e) { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); el.click(); } });
+  });
+  var originalOpenSubModal = openSubModal, lastModalFocus;
+  openSubModal = function() { document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('hamburger').setAttribute('aria-expanded','false'); lastModalFocus = document.activeElement; originalOpenSubModal(); var modal = document.getElementById('subModal'); modal.setAttribute('role','dialog'); modal.setAttribute('aria-modal','true'); modal.setAttribute('aria-label','Subscribe to ALM Compass'); var input = modal.querySelector('input'); if(input) input.focus(); };
+  var originalCloseSubModal = closeSubModal;
+  closeSubModal = function() { originalCloseSubModal(); if(lastModalFocus) lastModalFocus.focus(); };
+  document.addEventListener('keydown', function(e) { var modal = document.getElementById('subModal'); if(e.key !== 'Tab' || !modal.classList.contains('open')) return; var items = Array.from(modal.querySelectorAll('button, input, a[href], [tabindex="0"]')).filter(function(el){ return el.offsetParent !== null; }); if(!items.length) return; if(e.shiftKey && document.activeElement === items[0]) { e.preventDefault(); items[items.length-1].focus(); } else if(!e.shiftKey && document.activeElement === items[items.length-1]) { e.preventDefault(); items[0].focus(); } });
+
+  document.querySelectorAll('#mobileMenu a').forEach(function(link) { link.addEventListener('click', function() { document.getElementById('mobileMenu').classList.remove('open'); document.getElementById('hamburger').setAttribute('aria-expanded','false'); }); });
+  document.getElementById('glossary-search').addEventListener('input', function(e) {
+    var query = e.target.value.trim().toLowerCase(), count = 0;
+    document.querySelectorAll('.glossary-group').forEach(function(group) {
+      var matches = 0;
+      group.querySelectorAll('.glossary-term').forEach(function(term) { var visible = !query || term.textContent.toLowerCase().indexOf(query) !== -1; term.hidden = !visible; if (visible) { matches++; count++; } });
+      group.hidden = matches === 0;
+    });
+    document.getElementById('glossary-results').textContent = query ? (count ? count + ' matching terms' : 'No terms found. Try a different word.') : '';
+  });
 </script>
 </body>
 </html>
